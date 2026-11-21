@@ -46,12 +46,13 @@ lassen sich nicht auf metaphorische Sprache insgesamt übertragen.
 ## Geplante Vorgehensweise
 
 1. Das Modell ausprobieren und 40 Testsätze mit begründeten Zuordnungen vorbereiten.
-2. Zwei deutsche Prompts erstellen: einen ohne Beispiele und einen mit zusätzlichen gelösten Beispielen.
-3. Jeden Testsatz mit beiden Prompts jeweils in einem neuen Chat testen.
-4. Die verwendeten Prompts und die Antworten des Modells speichern.
-5. Die richtigen Zuordnungen zählen und Unterschiede sowie Fehler besprechen.
-6. Die Ergebnisse und Grenzen auf GitHub dokumentieren und für die Präsentation aufbereiten.
-
+2. Zwei deutsche Prompts erstellen und erproben: einen ohne Beispiele und einen mit gelösten Beispielen, die nicht zu den Testsätzen gehören.
+3. Jeden Testsatz mit beiden Prompts jeweils in einem neuen Chat bei gleichen Einstellungen testen.
+4. Einige Testsätze zusätzlich mit englischen Prompts und einem nicht offenen LLM untersuchen.
+5. Die Prompts, ggf. ihre Änderungen samt Gründen und die vollständigen Modellantworten dokumentieren.
+6. Richtige Zuordnungen zählen, Ergebnisse vergleichen und typische Fehler sowie Unterschiede zu meinen Erwartungen besprechen.
+7. Die Ergebnisse und Grenzen auf GitHub dokumentieren und für die Präsentation aufbereiten.
+   
 ## Geplante Projektstruktur
 
 | Ordner | Inhalt |
