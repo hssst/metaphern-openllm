@@ -49,3 +49,183 @@ Die wenigen Probesätze erlauben noch keine allgemeine Aussage
 
 Die Ergebnisse dieser Erprobung werden getrennt von der
 späteren Auswertung der 40 Testsätze behandelt.
+
+## Vollständige Eingaben und Antworten
+
+### Durchlauf 1 – A1, Last
+
+Eingabe:
+
+Entscheide, ob das angegebene Wort im Satz wörtlich oder metaphorisch verwendet wird.
+
+Antworte nur mit „wörtlich“ oder „metaphorisch“.
+
+Satz: Nach dem Gespräch war eine Last von ihren Schultern gefallen.
+Wort: Last
+
+Modellantwort: wörtlich
+
+### Durchlauf 2 – B1, Last
+
+Eingabe:
+
+Entscheide, ob das angegebene Wort im Satz wörtlich oder metaphorisch verwendet wird.
+
+Antworte nur mit „wörtlich“ oder „metaphorisch“.
+
+Beispiel 1:
+Satz: Die Sonne erwärmt das Wasser.
+Wort: erwärmt
+Antwort: wörtlich
+
+Beispiel 2:
+Satz: Ihre Freundlichkeit erwärmt sein Herz.
+Wort: erwärmt
+Antwort: metaphorisch
+
+Nun bearbeite diesen Satz:
+Satz: Nach dem Gespräch war eine Last von ihren Schultern gefallen.
+Wort: Last
+
+Modellantwort: wörtlich
+
+### Durchlauf 3 – A2, Last
+
+Eingabe:
+
+Entscheide, ob das angegebene Wort im Satz wörtlich oder metaphorisch verwendet wird.
+
+Wörtlich: Das Wort ist in seiner direkten Bedeutung gemeint.
+Metaphorisch: Das Wort wird bildlich auf etwas anderes übertragen.
+
+Beurteile das Wort im Zusammenhang des ganzen Satzes.
+
+Antworte nur mit „wörtlich“ oder „metaphorisch“.
+
+Satz: Nach dem Gespräch war eine Last von ihren Schultern gefallen.
+Wort: Last
+
+Modellantwort: wörtlich
+
+### Durchlauf 4 – B2, Last
+
+Eingabe:
+
+Entscheide, ob das angegebene Wort im Satz wörtlich oder metaphorisch verwendet wird.
+
+Wörtlich: Das Wort ist in seiner direkten Bedeutung gemeint.
+Metaphorisch: Das Wort wird bildlich auf etwas anderes übertragen.
+
+Beurteile das Wort im Zusammenhang des ganzen Satzes.
+
+Antworte nur mit „wörtlich“ oder „metaphorisch“.
+
+Beispiel 1:
+Satz: Die Sonne erwärmt das Wasser.
+Wort: erwärmt
+Antwort: wörtlich
+
+Beispiel 2:
+Satz: Ihre Freundlichkeit erwärmt sein Herz.
+Wort: erwärmt
+Antwort: metaphorisch
+
+Nun bearbeite diesen Satz:
+Satz: Nach dem Gespräch war eine Last von ihren Schultern gefallen.
+Wort: Last
+
+Modellantwort: wörtlich
+
+### Durchlauf 5 – A2, Koffer
+
+Eingabe:
+
+Entscheide, ob das angegebene Wort im Satz wörtlich oder metaphorisch verwendet wird.
+
+Wörtlich: Das Wort ist in seiner direkten Bedeutung gemeint.
+Metaphorisch: Das Wort wird bildlich auf etwas anderes übertragen.
+
+Beurteile das Wort im Zusammenhang des ganzen Satzes.
+
+Antworte nur mit „wörtlich“ oder „metaphorisch“.
+
+Satz: Der Koffer ist schwer.
+Wort: schwer
+
+Modellantwort: wörtlich
+
+### Durchlauf 6 – B2, Koffer
+
+Eingabe:
+
+Entscheide, ob das angegebene Wort im Satz wörtlich oder metaphorisch verwendet wird.
+
+Wörtlich: Das Wort ist in seiner direkten Bedeutung gemeint.
+Metaphorisch: Das Wort wird bildlich auf etwas anderes übertragen.
+
+Beurteile das Wort im Zusammenhang des ganzen Satzes.
+
+Antworte nur mit „wörtlich“ oder „metaphorisch“.
+
+Beispiel 1:
+Satz: Die Sonne erwärmt das Wasser.
+Wort: erwärmt
+Antwort: wörtlich
+
+Beispiel 2:
+Satz: Ihre Freundlichkeit erwärmt sein Herz.
+Wort: erwärmt
+Antwort: metaphorisch
+
+Nun bearbeite diesen Satz:
+Satz: Der Koffer ist schwer.
+Wort: schwer
+
+Modellantwort: wörtlich
+
+### Durchlauf 7 – A2, Entscheidung
+
+Eingabe:
+
+Entscheide, ob das angegebene Wort im Satz wörtlich oder metaphorisch verwendet wird.
+
+Wörtlich: Das Wort ist in seiner direkten Bedeutung gemeint.
+Metaphorisch: Das Wort wird bildlich auf etwas anderes übertragen.
+
+Beurteile das Wort im Zusammenhang des ganzen Satzes.
+
+Antworte nur mit „wörtlich“ oder „metaphorisch“.
+
+Satz: Die Entscheidung ist schwer.
+Wort: schwer
+
+Modellantwort: wörtlich
+
+### Durchlauf 8 – B2, Entscheidung
+
+Eingabe:
+
+Entscheide, ob das angegebene Wort im Satz wörtlich oder metaphorisch verwendet wird.
+
+Wörtlich: Das Wort ist in seiner direkten Bedeutung gemeint.
+Metaphorisch: Das Wort wird bildlich auf etwas anderes übertragen.
+
+Beurteile das Wort im Zusammenhang des ganzen Satzes.
+
+Antworte nur mit „wörtlich“ oder „metaphorisch“.
+
+Beispiel 1:
+Satz: Die Sonne erwärmt das Wasser.
+Wort: erwärmt
+Antwort: wörtlich
+
+Beispiel 2:
+Satz: Ihre Freundlichkeit erwärmt sein Herz.
+Wort: erwärmt
+Antwort: metaphorisch
+
+Nun bearbeite diesen Satz:
+Satz: Die Entscheidung ist schwer.
+Wort: schwer
+
+Modellantwort: wörtlich
