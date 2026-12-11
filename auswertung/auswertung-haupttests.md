@@ -2,7 +2,7 @@
 
 Testdatum: 09.12.2026  
 Modell: `qwen2.5vl:3b` über Ollama, Quantisierung Q4_K_M  
-Quelle: `chats/lauf-20261209-151931-980/`
+Quelle: `chats/lauf-20261209-151931-980.zip` (zur Ansicht der einzelnen JSON-Dateien herunterladen und entpacken)
 
 ## Durchführung und Prüfung
 
