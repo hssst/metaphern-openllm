@@ -6,6 +6,4 @@ Die Tests wurden im selben Chat durchgeführt. Beide Sammelprompts begannen mit 
 
 Zusätzlich wurde das Modell aufgefordert, jeden Satz einzeln zu bewerten, keine Entscheidungen zwischen Sätzen zu übertragen und keine bestimmte Verteilung der Kategorien anzunehmen.
 
-Mit diesen Anweisungen sollte der Einfluss des bisherigen Verlaufs und der anderen Testsätze möglichst begrenzt werden. Der Chatverlauf blieb technisch jedoch verfügbar; eine unabhängige Bewertung lässt sich dadurch nicht garantieren.
-
-Die Ergebnisse werden deshalb als ergänzender Vergleich unter abweichenden Bedingungen dokumentiert: Bei Ollama wurde jeder Satz einzeln ohne vorherigen Chatverlauf getestet, bei ChatGPT wurden jeweils zehn Sätze gemeinsam im selben Chat vorgelegt.
+Die zehn Testsätze wurden in zwei Durchläufen im selben Chat getestet: zuerst ohne, anschließend mit Beispielen. Beide Prompts enthielten die Anweisung, vorherige Nachrichten zu ignorieren und jeden Satz einzeln zu bewerten.
