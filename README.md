@@ -21,15 +21,13 @@ Verwendet wurde Qwen2.5-VL lokal über Ollama auf einem Windows-Laptop.
 
 Das Modell wurde ausgewählt, weil es bereits lokal verfügbar war und Texteingaben verarbeiten kann. Dadurch konnte die Untersuchung mit der vorhandenen Arbeitsumgebung durchgeführt werden. Seine Eignung für deutsche Metaphern war Gegenstand des Experiments.
 
-Die zusätzliche Bildverarbeitung des Modells wurde nicht verwendet. Ein Training oder Finetuning wurde nicht durchgeführt.
-
 Die ersten Probetests wurden manuell durchgeführt. Die Haupttests und die englische Stichprobe wurden anschließend mit PowerShell-Skripten über die lokale Ollama-Schnittstelle automatisiert.
 
 Informationen zur Modelldokumentation und den Nachrichtenrollen stehen in [Modell und Promptstruktur](prompts/modell-und-promptstruktur.md).
 
 ## Daten und Begründung der Auswahl
 
-Der Datensatz enthält 40 eigens für das Projekt zusammengestellte deutsche Sätze: 20 mit wörtlicher und 20 mit metaphorischer Wortverwendung.
+Der Datensatz enthält 40 für das Projekt zusammengestellte deutsche Sätze: 20 mit wörtlicher und 20 mit metaphorischer Wortverwendung.
 
 Die Sätze bilden 20 Paare. In jedem Paar wird dasselbe Zielwort einmal wörtlich und einmal metaphorisch verwendet. Beispielsweise steht „Wurzeln“ sowohl für Pflanzenteile als auch für die Ursachen eines Konflikts.
 
@@ -124,9 +122,4 @@ Die Durchführung und vollständigen Sammelprompts sind im Testprotokoll dokumen
 Die ZIP-Dateien unter `chats/` enthalten vollständige Eingaben, Modellantworten und Angaben zu den Testläufen. Zur Ansicht der einzelnen Dateien müssen sie heruntergeladen und entpackt werden.
 
 ## Grenzen und Projektstand
-
-Die Ergebnisse gelten für das verwendete Modell, die konkreten Prompts und den kleinen, selbst zusammengestellten Datensatz. Die erwarteten Zuordnungen bilden die Bewertungsgrundlage des Projekts. Geläufige übertragene Bedeutungen können je nach Metapherndefinition unterschiedlich bewertet werden.
-
-Pro Testsatz und Variante wurde jeweils eine Antwort erhoben. Die Untersuchung erlaubt keine allgemeine Aussage über die Fähigkeiten aller offenen oder nicht offenen Sprachmodelle.
-
-Die Tests und ihre einzelnen Auswertungen sind abgeschlossen. Der persönliche Erwartungsvergleich, das abschließende Gesamtfazit und die Präsentation werden noch ergänzt.
+...folgt...
