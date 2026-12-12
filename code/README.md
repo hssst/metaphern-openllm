@@ -105,3 +105,26 @@ Ein erneuter Start erzeugt neue Modellantworten in einem neuen Ergebnisordner. D
 Für eine möglichst vergleichbare Wiederholung sind dieselben Testsätze, Promptvorlagen, Modelleinstellungen und dieselbe Modellversion zu verwenden. Identische Antworten sind dadurch nicht garantiert.
 
 Die Skripte führen die Modellanfragen aus und speichern deren Ergebnisse. Sie berechnen keine Trefferquoten; diese werden gesondert ausgewertet.
+
+## Auswertung der gespeicherten Antworten
+
+Die Datei `auswerten.py` berechnet die Trefferquoten aus den gespeicherten Ollama-Testlauf-ZIPs. Sie wurde nach den Experimenten zur nachvollziehbaren Überprüfung der Ergebnisse ergänzt.
+
+Das Skript liest die erwarteten Zuordnungen aus `laufdaten.json` und vergleicht sie mit den zugehörigen Modellantworten. Es berechnet die Trefferquoten insgesamt und getrennt nach wörtlicher und metaphorischer Verwendung.
+
+Fehlende oder unvollständige Antworten führen zu einer Fehlermeldung. Antworten außerhalb des verlangten Formats werden gesondert gezählt und nicht als richtig gewertet.
+
+Das Skript startet keine Modellanfragen und verändert keine Dateien. Es benötigt Python 3, aber keine zusätzlichen Bibliotheken. Die ZIP-Dateien müssen nicht entpackt werden.
+
+Optionaler Aufruf im Hauptordner des Projekts:
+
+```text
+python code/auswerten.py chats/lauf-20261209-151931-980.zip chats/englisch-20261211-210928-315.zip
+```
+
+Die Prüfung bestätigt folgende Ergebnisse:
+
+- A2: 26/40 richtig (65 %)
+- B2: 20/40 richtig (50 %)
+- A2-EN: 5/10 richtig (50 %)
+- B2-EN: 5/10 richtig (50 %)
