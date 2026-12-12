@@ -1,21 +1,29 @@
 # Testsätze
 
-Der Datensatz umfasst 40 eigens für dieses Projekt zusammengestellte
-deutsche Sätze: 20 mit wörtlicher und 20 mit metaphorischer Wortverwendung.
-Die erwarteten Zuordnungen wurden von mir geprüft.
+Der Datensatz umfasst 40 eigens für dieses Projekt zusammengestellte deutsche Sätze: 20 mit wörtlicher und 20 mit metaphorischer Wortverwendung. Die erwarteten Zuordnungen wurden von mir geprüft.
 
-Die Sätze bilden 20 Paare mit jeweils demselben untersuchten Wort.
-Sie werden im Experiment einzeln in neuen Chats und in gemischter
-Reihenfolge vorgelegt.
+Die Sätze bilden 20 Paare mit jeweils demselben untersuchten Wort. Im deutschen Haupttest wurden sie in gemischter Reihenfolge einzeln über die Ollama-Schnittstelle vorgelegt. Jeder Aufruf enthielt nur den aktuellen Prompt und Testsatz, ohne vorherigen Chatverlauf.
 
-Die erwarteten Zuordnungen und Begründungen dienen ausschließlich
-der Auswertung und werden dem Modell nicht mitgegeben.
-Die beiden bisherigen Probesätze gehören nicht zu diesem Datensatz.
+Die erwarteten Zuordnungen und Begründungen dienen ausschließlich der Auswertung und wurden bei den Ollama-Tests nicht an das Modell übermittelt.
+
+Die Sätze der Funktionstests und der Prompt-Erprobung sowie die gelösten Beispiele in den Prompts gehören nicht zu diesem Datensatz.
+
+## Begründung der Datenauswahl
+
+Durch die Satzpaare wird dasselbe Wort in unterschiedlichen Zusammenhängen untersucht. Damit lässt sich prüfen, ob das Modell den Kontext berücksichtigt, statt ein Wort grundsätzlich als wörtlich oder metaphorisch einzuordnen.
+
+Die Auswahl enthält Substantive und Verben sowie verschiedene Bedeutungsbereiche, beispielsweise Natur, Gefühle, Beziehungen und wirtschaftliche Vorgänge. Einige metaphorische Formulierungen sind alltäglich, andere ungewöhnlicher oder poetisch.
+
+Die gleich große Anzahl beider Kategorien erleichtert den Vergleich. Ein Modell, das immer „wörtlich“ antwortet, erreicht bereits 50 % richtige Antworten. Deshalb werden die Ergebnisse zusätzlich getrennt nach wörtlichen und metaphorischen Fällen ausgewertet.
+
+Die kurzen Einzelsätze ermöglichen eine überschaubare Untersuchung. Sie bilden jedoch nicht die gesamte Vielfalt metaphorischer Sprache ab.
 
 ## Grundlage der Zuordnung
 
 - Wörtlich: Das untersuchte Wort bezeichnet im Satz einen konkreten Vorgang oder Gegenstand in seiner körperlichen Bedeutung.
 - Metaphorisch: Eine Bedeutung wird auf einen anderen Bereich übertragen, beispielsweise wenn Verantwortung als tragbare Last beschrieben wird.
+
+Diese Kriterien bilden die Arbeitsdefinition für den vorliegenden Datensatz. Die vor dem Experiment festgelegten Zuordnungen wurden für die Auswertung nicht verändert.
 
 ## Datensatz
 
@@ -62,10 +70,18 @@ Die beiden bisherigen Probesätze gehören nicht zu diesem Datensatz.
 | 39 | Die Reinigungskraft wischt den Staub vom Regal. | Staub | wörtlich | Gemeint sind kleine abgelagerte Partikel. |
 | 40 | Über seinen Erinnerungen liegt der Staub der Jahre. | Staub | metaphorisch | Verblassende Erinnerungen werden als verstaubte Gegenstände dargestellt. |
 
+## Ergänzende Stichproben
+
+Für die englischen Prompts und den ergänzenden ChatGPT-Test wurden die Testsätze 01–10 verwendet. Diese Auswahl umfasst fünf wörtliche und fünf metaphorische Verwendungen.
+
+Die Sätze und erwarteten Zuordnungen blieben unverändert.
+
 ## Grenzen des Datensatzes
 
-Es handelt sich um eine kleine, gezielt zusammengestellte Auswahl
-und nicht um eine repräsentative Sammlung natürlicher Texte.
-Einige metaphorische Formulierungen sind alltäglich, andere eher
-ungewöhnlich oder poetisch.
+Es handelt sich um eine kleine, gezielt zusammengestellte Auswahl und nicht um eine repräsentative Sammlung natürlicher Texte.
+
+Die erwarteten Zuordnungen wurden nicht unabhängig durch mehrere Personen überprüft. Bei geläufigen übertragenen Bedeutungen kann die Einordnung von der verwendeten Metapherndefinition abhängen.
+
+Untersucht wird jeweils ein angegebenes Wort in einem kurzen Satz. Längere Texte, mehrdeutige Kontexte und die selbstständige Suche nach Metaphern werden damit nicht abgedeckt.
+
 Die Ergebnisse gelten zunächst nur für diese Auswahl.
