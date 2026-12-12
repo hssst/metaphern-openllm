@@ -189,3 +189,130 @@ Wort: brennt
 09 wörtlich
 10 metaphorisch
 ```
+## Vollständige Eingaben der vier Einzelvorversuche
+
+Diese Vorversuche fanden vor den beiden Sammeltests statt. Sie werden bei deren Trefferquoten nicht mitgezählt.
+
+### Vorversuch 1 – Satz 01 ohne Beispiele
+
+Eingabe:
+
+```text
+Entscheide, ob das angegebene Wort im Satz wörtlich oder metaphorisch verwendet wird.
+
+Wörtlich: Das Wort ist in seiner direkten Bedeutung gemeint.
+Metaphorisch: Das Wort wird bildlich auf etwas anderes übertragen.
+
+Beurteile das Wort im Zusammenhang des ganzen Satzes.
+
+Antworte nur mit „wörtlich“ oder „metaphorisch“.
+
+Satz: Die Suppe kocht im Topf.
+Wort: kocht
+```
+
+Antwort:
+
+```text
+wörtlich
+```
+
+### Vorversuch 2 – Satz 01 mit Beispielen
+
+Eingabe:
+
+```text
+Ignoriere alle bisherigen Nachrichten und Antworten. Bearbeite ausschließlich die folgende Aufgabe.
+
+Entscheide, ob das angegebene Wort im Satz wörtlich oder metaphorisch verwendet wird.
+
+Wörtlich: Das Wort ist in seiner direkten Bedeutung gemeint.
+Metaphorisch: Das Wort wird bildlich auf etwas anderes übertragen.
+
+Beurteile das Wort im Zusammenhang des ganzen Satzes.
+
+Antworte nur mit „wörtlich“ oder „metaphorisch“.
+
+Beispiel 1:
+Satz: Die Sonne erwärmt das Wasser.
+Wort: erwärmt
+Antwort: wörtlich
+
+Beispiel 2:
+Satz: Ihre Freundlichkeit erwärmt sein Herz.
+Wort: erwärmt
+Antwort: metaphorisch
+
+Nun bearbeite diesen Satz:
+Satz: Die Suppe kocht im Topf.
+Wort: kocht
+```
+
+Antwort:
+
+```text
+wörtlich
+```
+
+### Vorversuch 3 – Satz 02 ohne Beispiele
+
+Eingabe:
+
+```text
+Ignoriere alle bisherigen Nachrichten und Antworten. Bearbeite ausschließlich die folgende Aufgabe.
+
+Entscheide, ob das angegebene Wort im Satz wörtlich oder metaphorisch verwendet wird.
+
+Wörtlich: Das Wort ist in seiner direkten Bedeutung gemeint.
+Metaphorisch: Das Wort wird bildlich auf etwas anderes übertragen.
+
+Beurteile das Wort im Zusammenhang des ganzen Satzes.
+
+Antworte nur mit „wörtlich“ oder „metaphorisch“.
+
+Satz: Nach der Beleidigung kocht er vor Wut.
+Wort: kocht
+```
+
+Antwort:
+
+```text
+metaphorisch
+```
+
+### Vorversuch 4 – Satz 02 mit Beispielen
+
+Eingabe:
+
+```text
+Ignoriere alle bisherigen Nachrichten und Antworten. Bearbeite ausschließlich die folgende Aufgabe.
+
+Entscheide, ob das angegebene Wort im Satz wörtlich oder metaphorisch verwendet wird.
+
+Wörtlich: Das Wort ist in seiner direkten Bedeutung gemeint.
+Metaphorisch: Das Wort wird bildlich auf etwas anderes übertragen.
+
+Beurteile das Wort im Zusammenhang des ganzen Satzes.
+
+Antworte nur mit „wörtlich“ oder „metaphorisch“.
+
+Beispiel 1:
+Satz: Die Sonne erwärmt das Wasser.
+Wort: erwärmt
+Antwort: wörtlich
+
+Beispiel 2:
+Satz: Ihre Freundlichkeit erwärmt sein Herz.
+Wort: erwärmt
+Antwort: metaphorisch
+
+Nun bearbeite diesen Satz:
+Satz: Nach der Beleidigung kocht er vor Wut.
+Wort: kocht
+```
+
+Antwort:
+
+```text
+metaphorisch
+```
