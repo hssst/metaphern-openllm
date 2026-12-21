@@ -1,231 +1,78 @@
-# Erprobung der Promptvarianten
+# Prompt-Erprobung und Weiterentwicklung
 
-Datum: 09.12.2026
-Modell: qwen2.5vl:3b über Ollama
+## Ziel
 
-Für jeden Durchlauf wurde ein neuer Chat gestartet.
-Die Probesätze gehören nicht zu den 40 Testsätzen.
+Vor der systematischen Untersuchung wurde erprobt, wie die Aufgabenstellung formuliert werden sollte, damit Mistral Small 4 zwischen wörtlicher und metaphorischer Wortverwendung unterscheidet und die Antworten einheitlich ausgegeben werden.
 
-## Varianten
+## 1. Erste Erprobung
 
-- A1: Anweisung ohne Beispiele.
-- B1: Dieselbe Anweisung mit zwei gelösten Beispielen.
-- A2: Anweisung mit zusätzlichen Definitionen, ohne Beispiele.
-- B2: Dieselbe Anweisung mit Definitionen und zwei gelösten Beispielen.
+Zunächst wurden zwei einfache Probetests mit jeweils einem Satz durchgeführt. Die Aufgabenstellung enthielt lediglich die Beschreibung der Klassifikationsaufgabe und die Vorgabe, ausschließlich mit „wörtlich“ oder „metaphorisch“ zu antworten.
 
-## Änderung und Grund
+Das Modell ordnete beide Sätze korrekt zu und hielt das gewünschte Antwortformat ein.
 
-Nachdem A1 und B1 den metaphorischen Probesatz mit „Last“
-als wörtlich eingeordnet hatten, wurden zwei kurze Definitionen
-und der Hinweis ergänzt, das Wort im ganzen Satz zu beurteilen.
+Die vollständigen Prompts und Modellantworten sind in [probetests.md](probetests.md) dokumentiert.
 
-Die Ergänzung wurde in beide Varianten übernommen,
-damit sie sich weiterhin nur durch die Beispiele unterscheiden.
+## 2. Weiterentwicklung der Aufgabenstellung
 
-## Ergebnisse
+Für die Haupttests wurde der ursprüngliche Prompt erweitert, da mehrere Sätze gleichzeitig untersucht werden sollten.
 
-Die Antworten sind so wiedergegeben, wie sie vom Modell ausgegeben wurden.
+| Änderung | Begründung |
+| --- | --- |
+| Definition der beiden Kategorien | Verdeutlichung der zugrunde liegenden Unterscheidung zwischen wörtlicher und metaphorischer Wortverwendung. |
+| Anweisung zur unabhängigen Bewertung jedes Satzes | Vermeidung einer Übertragung von Entscheidungen zwischen den Testsätzen. |
+| Anweisung, keine bestimmte Kategorienverteilung anzunehmen | Vermeidung von Entscheidungen anhand vermuteter Antwortmuster. |
+| Ausgabe der Satznummer und Kategorie | Eindeutige Zuordnung der Antworten zu den Testsätzen. |
+| Beibehaltung der vorgegebenen Reihenfolge | Erleichterung der anschließenden Auswertung. |
+| Verzicht auf Begründungen | Einheitliches und übersichtliches Antwortformat. |
 
-| Satz | Wort | Erwartet | Variante | Modellantwort | Bewertung |
-| --- | --- | --- | --- | --- | --- |
-| Nach dem Gespräch war eine Last von ihren Schultern gefallen. | Last | metaphorisch | A1 | wörtlich | falsch |
-| Nach dem Gespräch war eine Last von ihren Schultern gefallen. | Last | metaphorisch | B1 | wörtlich | falsch |
-| Nach dem Gespräch war eine Last von ihren Schultern gefallen. | Last | metaphorisch | A2 | wörtlich | falsch |
-| Nach dem Gespräch war eine Last von ihren Schultern gefallen. | Last | metaphorisch | B2 | wörtlich | falsch |
-| Der Koffer ist schwer. | schwer | wörtlich | A2 | wörtlich | richtig |
-| Der Koffer ist schwer. | schwer | wörtlich | B2 | wörtlich | richtig |
-| Die Entscheidung ist schwer. | schwer | metaphorisch | A2 | wörtlich | falsch |
-| Die Entscheidung ist schwer. | schwer | metaphorisch | B2 | wörtlich | falsch |
+Diese Änderungen wurden vorgenommen, um die Aufgabenstellung zu präzisieren und die Modellantworten systematisch auswerten zu können.
 
-## Beobachtung
+## 3. Auswahl der Promptstrategien
 
-Das Modell antwortete in allen acht Durchläufen mit „wörtlich“.
-Die gelösten Beispiele und die zusätzlichen Definitionen führten
-bei diesen Probesätzen zu keiner Verbesserung.
+Auf Grundlage des erweiterten Prompts wurden zwei Varianten erstellt.
 
-Das Antwortformat wurde eingehalten.
-Die wenigen Probesätze erlauben noch keine allgemeine Aussage
-über die Zuverlässigkeit des Modells.
+### Variante A – Ohne Beispiele
 
-Die Ergebnisse dieser Erprobung werden getrennt von der
-späteren Auswertung der 40 Testsätze behandelt.
+Das Modell erhält die Aufgabenstellung, die Definitionen der Kategorien und die Testsätze, jedoch keine gelösten Beispiele innerhalb des jeweiligen Prompts.
 
-## Vollständige Eingaben und Antworten
+Verwendeter Prompt: [prompt-ohne-beispiele.md](../prompts/prompt-ohne-beispiele.md)
 
-### Durchlauf 1 – A1, Last
+### Variante B – Mit Beispielen
 
-Eingabe:
+Der Prompt wird um zwei gelöste Beispiele ergänzt. Dafür werden die beiden Sätze aus den Probetests verwendet.
 
-Entscheide, ob das angegebene Wort im Satz wörtlich oder metaphorisch verwendet wird.
+Die Beispiele sollen verdeutlichen, wie dasselbe Wort abhängig vom Kontext wörtlich oder metaphorisch verwendet werden kann.
 
-Antworte nur mit „wörtlich“ oder „metaphorisch“.
+Verwendeter Prompt: [prompt-mit-beispielen.md](../prompts/prompt-mit-beispielen.md)
 
-Satz: Nach dem Gespräch war eine Last von ihren Schultern gefallen.
-Wort: Last
+Die übrigen Anweisungen, Testsätze und deren Reihenfolge bleiben unverändert. Dadurch soll der Einfluss der zusätzlichen Beispiele untersucht werden.
 
-Modellantwort: wörtlich
+## 4. Englische Promptvarianten
 
-### Durchlauf 2 – B1, Last
+Ergänzend wurden beide Promptstrategien mit einer englischsprachigen Aufgabenstellung durchgeführt.
 
-Eingabe:
+Die Testsätze, Lösungsbeispiele und Antwortkategorien blieben deutsch. Für diese ergänzende Untersuchung wurde eine Teilmenge von zehn Testsätzen verwendet.
 
-Entscheide, ob das angegebene Wort im Satz wörtlich oder metaphorisch verwendet wird.
+Damit soll untersucht werden, ob sich die Sprache der Aufgabenstellung auf die Klassifikationsleistung auswirkt.
 
-Antworte nur mit „wörtlich“ oder „metaphorisch“.
+Verwendete Prompts: [prompts-englisch.md](../prompts/prompts-englisch.md)
 
-Beispiel 1:
-Satz: Die Sonne erwärmt das Wasser.
-Wort: erwärmt
-Antwort: wörtlich
+## 5. Erwartungen vor den Haupttests
 
-Beispiel 2:
-Satz: Ihre Freundlichkeit erwärmt sein Herz.
-Wort: erwärmt
-Antwort: metaphorisch
+Aufgrund der erfolgreichen Probetests wurde erwartet, dass Mistral Small 4 einen großen Teil der Testsätze korrekt einordnet.
 
-Nun bearbeite diesen Satz:
-Satz: Nach dem Gespräch war eine Last von ihren Schultern gefallen.
-Wort: Last
+Bei metaphorischen Wortverwendungen wurden mehr Schwierigkeiten erwartet als bei wörtlichen Verwendungen, insbesondere bei ungewöhnlichen oder poetischen Formulierungen.
 
-Modellantwort: wörtlich
+Außerdem wurde angenommen, dass die beiden gelösten Beispiele dem Modell bei der Einordnung helfen könnten.
 
-### Durchlauf 3 – A2, Last
+Diese Erwartungen werden anschließend mit den tatsächlichen Ergebnissen verglichen.
 
-Eingabe:
+## 6. Methodische Einschränkungen
 
-Entscheide, ob das angegebene Wort im Satz wörtlich oder metaphorisch verwendet wird.
+Die Probetests und Haupttests wurden innerhalb derselben Chat-Sitzung durchgeführt. Obwohl das Modell ausdrücklich angewiesen wurde, vorherige Nachrichten und Antworten nicht zu berücksichtigen, kann ein Einfluss des bisherigen Chatverlaufs nicht ausgeschlossen werden.
 
-Wörtlich: Das Wort ist in seiner direkten Bedeutung gemeint.
-Metaphorisch: Das Wort wird bildlich auf etwas anderes übertragen.
+Die Varianten ohne Beispiele enthalten zwar keine gelösten Beispiele im jeweiligen Prompt, stellen aufgrund des gemeinsamen Chatverlaufs jedoch keine vollständig isolierten Zero-Shot-Tests dar.
 
-Beurteile das Wort im Zusammenhang des ganzen Satzes.
+Die einzelnen Änderungen der Aufgabenstellung wurden nicht separat getestet. Daher lässt sich nicht bestimmen, welchen Einfluss jede einzelne Änderung auf die Klassifikationsleistung hatte.
 
-Antworte nur mit „wörtlich“ oder „metaphorisch“.
-
-Satz: Nach dem Gespräch war eine Last von ihren Schultern gefallen.
-Wort: Last
-
-Modellantwort: wörtlich
-
-### Durchlauf 4 – B2, Last
-
-Eingabe:
-
-Entscheide, ob das angegebene Wort im Satz wörtlich oder metaphorisch verwendet wird.
-
-Wörtlich: Das Wort ist in seiner direkten Bedeutung gemeint.
-Metaphorisch: Das Wort wird bildlich auf etwas anderes übertragen.
-
-Beurteile das Wort im Zusammenhang des ganzen Satzes.
-
-Antworte nur mit „wörtlich“ oder „metaphorisch“.
-
-Beispiel 1:
-Satz: Die Sonne erwärmt das Wasser.
-Wort: erwärmt
-Antwort: wörtlich
-
-Beispiel 2:
-Satz: Ihre Freundlichkeit erwärmt sein Herz.
-Wort: erwärmt
-Antwort: metaphorisch
-
-Nun bearbeite diesen Satz:
-Satz: Nach dem Gespräch war eine Last von ihren Schultern gefallen.
-Wort: Last
-
-Modellantwort: wörtlich
-
-### Durchlauf 5 – A2, Koffer
-
-Eingabe:
-
-Entscheide, ob das angegebene Wort im Satz wörtlich oder metaphorisch verwendet wird.
-
-Wörtlich: Das Wort ist in seiner direkten Bedeutung gemeint.
-Metaphorisch: Das Wort wird bildlich auf etwas anderes übertragen.
-
-Beurteile das Wort im Zusammenhang des ganzen Satzes.
-
-Antworte nur mit „wörtlich“ oder „metaphorisch“.
-
-Satz: Der Koffer ist schwer.
-Wort: schwer
-
-Modellantwort: wörtlich
-
-### Durchlauf 6 – B2, Koffer
-
-Eingabe:
-
-Entscheide, ob das angegebene Wort im Satz wörtlich oder metaphorisch verwendet wird.
-
-Wörtlich: Das Wort ist in seiner direkten Bedeutung gemeint.
-Metaphorisch: Das Wort wird bildlich auf etwas anderes übertragen.
-
-Beurteile das Wort im Zusammenhang des ganzen Satzes.
-
-Antworte nur mit „wörtlich“ oder „metaphorisch“.
-
-Beispiel 1:
-Satz: Die Sonne erwärmt das Wasser.
-Wort: erwärmt
-Antwort: wörtlich
-
-Beispiel 2:
-Satz: Ihre Freundlichkeit erwärmt sein Herz.
-Wort: erwärmt
-Antwort: metaphorisch
-
-Nun bearbeite diesen Satz:
-Satz: Der Koffer ist schwer.
-Wort: schwer
-
-Modellantwort: wörtlich
-
-### Durchlauf 7 – A2, Entscheidung
-
-Eingabe:
-
-Entscheide, ob das angegebene Wort im Satz wörtlich oder metaphorisch verwendet wird.
-
-Wörtlich: Das Wort ist in seiner direkten Bedeutung gemeint.
-Metaphorisch: Das Wort wird bildlich auf etwas anderes übertragen.
-
-Beurteile das Wort im Zusammenhang des ganzen Satzes.
-
-Antworte nur mit „wörtlich“ oder „metaphorisch“.
-
-Satz: Die Entscheidung ist schwer.
-Wort: schwer
-
-Modellantwort: wörtlich
-
-### Durchlauf 8 – B2, Entscheidung
-
-Eingabe:
-
-Entscheide, ob das angegebene Wort im Satz wörtlich oder metaphorisch verwendet wird.
-
-Wörtlich: Das Wort ist in seiner direkten Bedeutung gemeint.
-Metaphorisch: Das Wort wird bildlich auf etwas anderes übertragen.
-
-Beurteile das Wort im Zusammenhang des ganzen Satzes.
-
-Antworte nur mit „wörtlich“ oder „metaphorisch“.
-
-Beispiel 1:
-Satz: Die Sonne erwärmt das Wasser.
-Wort: erwärmt
-Antwort: wörtlich
-
-Beispiel 2:
-Satz: Ihre Freundlichkeit erwärmt sein Herz.
-Wort: erwärmt
-Antwort: metaphorisch
-
-Nun bearbeite diesen Satz:
-Satz: Die Entscheidung ist schwer.
-Wort: schwer
-
-Modellantwort: wörtlich
+Die Untersuchung konzentriert sich auf den Vergleich der beiden Promptstrategien und ergänzend auf die Sprache der Aufgabenstellung.
