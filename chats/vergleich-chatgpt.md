@@ -1,3 +1,9 @@
+# Ergänzender Vergleich mit ChatGPT
+
+## Ziel
+
+Ergänzend zur Untersuchung mit Mistral Small 4 wurde ein Vergleich mit ChatGPT als nicht offenem Sprachmodell durchgeführt. Damit soll untersucht werden, ob sich bei derselben Klassifikationsaufgabe Unterschiede zwischen den beiden Modellen feststellen lassen.
+
 ## Durchführung und Umgang mit dem Chatverlauf
 
 Die zehn Testsätze wurden in zwei Durchläufen im selben Chat getestet: zuerst ohne, anschließend mit Beispielen.
@@ -104,6 +110,12 @@ Wort: brennt
 10 metaphorisch
 ```
 
+### Ergebnis
+
+- Richtige Zuordnungen: 10 von 10
+- Falsche Zuordnungen: 0 von 10
+- Genauigkeit: 100 %
+
 ## Durchlauf 2 – mit Beispielen
 
 ### Vollständige Eingabe
@@ -189,6 +201,13 @@ Wort: brennt
 09 wörtlich
 10 metaphorisch
 ```
+
+### Ergebnis
+
+- Richtige Zuordnungen: 10 von 10
+- Falsche Zuordnungen: 0 von 10
+- Genauigkeit: 100 %
+
 ## Vollständige Eingaben der vier Einzelvorversuche
 
 Diese Vorversuche fanden vor den beiden Sammeltests statt. Sie werden bei deren Trefferquoten nicht mitgezählt.
@@ -316,3 +335,37 @@ Antwort:
 ```text
 metaphorisch
 ```
+
+## Vergleich mit Mistral Small 4
+
+Für den Vergleich werden ausschließlich die Testsätze 01–10 berücksichtigt, da diese von beiden Modellen bearbeitet wurden.
+
+| Modell | Promptstrategie | Wörtlich korrekt | Metaphorisch korrekt | Insgesamt korrekt | Genauigkeit |
+| --- | --- | --- | --- | --- | --- |
+| Mistral Small 4 | Ohne Beispiele | 5/5 | 5/5 | 10/10 | 100 % |
+| Mistral Small 4 | Mit Beispielen | 5/5 | 5/5 | 10/10 | 100 % |
+| ChatGPT | Ohne Beispiele | 5/5 | 5/5 | 10/10 | 100 % |
+| ChatGPT | Mit Beispielen | 5/5 | 5/5 | 10/10 | 100 % |
+
+Die Ergebnisse von Mistral Small 4 stammen aus den deutschen Haupttests und sind in [haupttests-deutsch.md](haupttests-deutsch.md) dokumentiert.
+
+Beide Modelle klassifizieren alle zehn gemeinsamen Testsätze korrekt. Auch durch die Vorgabe gelöster Beispiele ergibt sich bei dieser Teilmenge kein Unterschied in der Genauigkeit.
+
+## Methodische Einschränkungen
+
+Die Vergleichbarkeit der beiden Modelle ist aus mehreren Gründen eingeschränkt:
+
+- ChatGPT erhielt zehn Testsätze, während Mistral Small 4 in den deutschen Haupttests insgesamt 40 Testsätze erhielt.
+- Die Reihenfolge der Testsätze unterscheidet sich. Bei ChatGPT wurden die Sätze nach ihren IDs aufsteigend vorgelegt, bei Mistral Small 4 in gemischter Reihenfolge.
+- Die Formulierungen der Aufgabenstellungen sind weitgehend ähnlich, aber nicht vollständig identisch.
+- Die Tests wurden bei beiden Modellen jeweils innerhalb derselben Chat-Sitzung durchgeführt.
+- Die vorherigen Einzelversuche mit ChatGPT enthielten bereits zwei Sätze aus dem späteren Testdatensatz.
+- Die internen Systemanweisungen und Modelleinstellungen der beiden Plattformen sind nicht vollständig bekannt und können nicht gleichgesetzt werden.
+
+## Fazit
+
+Bei den zehn gemeinsam untersuchten Testsätzen erreichen das offene Modell Mistral Small 4 und das nicht offene Modell ChatGPT dieselbe Genauigkeit von 100 %.
+
+Für diese Auswahl konnte somit kein Unterschied in der Klassifikationsleistung festgestellt werden.
+
+Aufgrund der kleinen Stichprobe und der unterschiedlichen Testbedingungen lässt sich daraus jedoch nicht ableiten, dass beide Modelle grundsätzlich gleich leistungsfähig bei der Metaphernerkennung sind.
