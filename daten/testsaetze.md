@@ -2,11 +2,13 @@
 
 Der Datensatz umfasst 40 eigens für dieses Projekt zusammengestellte deutsche Sätze: 20 mit wörtlicher und 20 mit metaphorischer Wortverwendung. Die erwarteten Zuordnungen wurden von mir geprüft.
 
-Die Sätze bilden 20 Paare mit jeweils demselben untersuchten Wort. Im deutschen Haupttest wurden sie in gemischter Reihenfolge einzeln über die Ollama-Schnittstelle vorgelegt. Jeder Aufruf enthielt nur den aktuellen Prompt und Testsatz, ohne vorherigen Chatverlauf.
+Die Sätze bilden 20 Paare mit jeweils demselben untersuchten Wort. In den deutschen Haupttests wurden alle 40 Testsätze gemeinsam in gemischter Reihenfolge über die Browseroberfläche von KI-connect an Mistral Small 4 übermittelt.
 
-Die erwarteten Zuordnungen und Begründungen dienen ausschließlich der Auswertung und wurden bei den Ollama-Tests nicht an das Modell übermittelt.
+Die Tests wurden innerhalb derselben Chat-Sitzung durchgeführt. Das Modell wurde ausdrücklich angewiesen, vorherige Nachrichten nicht zu berücksichtigen und jeden Satz unabhängig zu bewerten.
 
-Die Sätze der Funktionstests und der Prompt-Erprobung sowie die gelösten Beispiele in den Prompts gehören nicht zu diesem Datensatz.
+Die erwarteten Zuordnungen und Begründungen dienen ausschließlich der Auswertung und wurden dem Modell nicht als Teil des Testdatensatzes übermittelt.
+
+Die Sätze der beiden Probetests, die zugleich als gelöste Beispiele in den Prompts mit Beispielen verwendet wurden, gehören nicht zu diesem Datensatz.
 
 ## Begründung der Datenauswahl
 
