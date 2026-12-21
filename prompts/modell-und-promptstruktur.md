@@ -1,74 +1,58 @@
 # Modell und Promptstruktur
 
-## Verwendetes Modell
+## Verwendetes Sprachmodell
 
-- Modell: Qwen2.5-VL
-- Ollama-Modellkennung: `qwen2.5vl:3b`
-- Quantisierung: Q4_K_M
-- Nutzung: lokal über Ollama, ausschließlich mit Texteingaben
-- Ollama-Version der dokumentierten Testläufe: 0.40.21
+- Modell: Mistral Small 4 (Mistral-Small-4-119B-2603)
+- Entwickler: Mistral AI
+- Modellgröße: 119 Milliarden Parameter
+- Lizenz: Apache 2.0
+- Zugang: KI-connect über die Browseroberfläche
+- Reasoning-Einstellung: Hoch
 
-Das Modell war bereits lokal verfügbar und konnte auf dem vorhandenen Laptop genutzt werden. Seine Eignung für die Unterscheidung wörtlicher und metaphorischer Wortverwendungen wurde im Experiment untersucht.
+Das Modell wurde ausgewählt, da es mehrsprachige Aufgaben unterstützt, über KI-connect zugänglich ist und sich für die Untersuchung sprachlicher Klassifikationsaufgaben eignet.
 
-Die zusätzliche Bildverarbeitung wurde nicht verwendet. Ein Training oder Finetuning wurde nicht durchgeführt.
+## Promptstruktur des Modells
 
-## Erkenntnisse aus der Dokumentation
+Die Modelldokumentation unterscheidet verschiedene Nachrichtenrollen:
 
-Die Ollama-Promptvorlage des Modells unterscheidet drei Rollen:
+- System: Übergeordnete Anweisungen zum Verhalten des Modells.
+- User: Aufgabenstellung und Eingaben der Nutzerin bzw. des Nutzers.
+- Assistant: Vom Modell erzeugte Antworten.
 
-- `system`: allgemeine Vorgaben für das Modell
-- `user`: Eingabe mit Aufgabenstellung und Testsatz
-- `assistant`: Antwort des Modells
+In der veröffentlichten Chat-Vorlage werden Systemanweisungen durch `[SYSTEM_PROMPT]` und `[/SYSTEM_PROMPT]` sowie Nutzereingaben durch `[INST]` und `[/INST]` gekennzeichnet.
 
-Ollama übernimmt die technische Formatierung dieser Rollen. Rollenbezeichnungen und technische Trennzeichen müssen deshalb nicht von Hand in den eigentlichen Prompt geschrieben werden.
+Da die Untersuchung über die Browseroberfläche von KI-connect durchgeführt wurde, wurden die Prompts als gewöhnliche Nutzernachrichten eingegeben. Es wurde kein eigener System-Prompt festgelegt. Die tatsächlich serverseitig verwendeten Systemanweisungen und die interne Aufbereitung der Nachrichten konnten nicht überprüft werden.
 
-Die Modellseite zeigt auch reine Texteingaben ohne Bilder.
+## Aufbau der verwendeten Prompts
 
-## Umsetzung bei den Ollama-Tests
+Die Prompts der Haupttests enthalten folgende Bestandteile:
 
-Die Aufgabenstellung, der Satz und das untersuchte Wort wurden gemeinsam als Nutzereingabe übermittelt.
+1. Anweisung, vorherige Nachrichten nicht zu berücksichtigen.
+2. Beschreibung der Klassifikationsaufgabe.
+3. Definition der Kategorien „wörtlich“ und „metaphorisch“.
+4. Vorgaben zum Antwortformat.
+5. Gegebenenfalls zwei gelöste Beispiele.
+6. Testsätze mit den jeweils zu untersuchenden Wörtern.
 
-Bei den manuellen Probetests wurde jeweils ein neuer Chat gestartet. Die deutschen Haupttests und die englische Stichprobe erfolgten anschließend automatisiert über die Ollama-Schnittstelle.
+## Promptstrategien
 
-Jeder API-Aufruf enthielt eine einzelne `user`-Nachricht mit dem vollständigen Prompt und dem Testsatz. Frühere Nutzereingaben und Modellantworten wurden nicht mitgeschickt. Die Skripte übermittelten keine zusätzliche eigene `system`-Nachricht.
+| Variante | Sprache der Aufgabenstellung | Lösungsbeispiele | Testsätze |
+|---|---|---|---:|
+| A | Deutsch | Keine | 40 |
+| B | Deutsch | Zwei | 40 |
+| A-EN | Englisch | Keine | 10 |
+| B-EN | Englisch | Zwei | 10 |
 
-Bei beiden Varianten betrug die Temperatur 0,0001. Modellinformationen, Einstellungen, vollständige Eingaben und Antworten sind in den jeweiligen Testlauf-ZIPs dokumentiert.
+Bei den Varianten A und A-EN enthält der jeweilige Prompt keine gelösten Beispiele (Zero-Shot-Strategie). Bei den Varianten B und B-EN werden zwei gelöste Beispiele vorgegeben (Few-Shot-Strategie).
 
-## Promptvarianten und Strategie
+Die Testsätze und Antwortkategorien bleiben bei allen Varianten deutsch.
 
-A1 enthielt eine Anweisung ohne gelöste Beispiele. B1 ergänzte ein wörtliches und ein metaphorisches Beispiel.
+## Methodische Einschränkungen
 
-Nach Fehlern bei der metaphorischen Verwendung von „Last“ wurden beide Varianten überarbeitet. Ergänzt wurden Definitionen der beiden Kategorien und der Hinweis, das Zielwort im Zusammenhang des ganzen Satzes zu beurteilen.
-
-Die überarbeiteten Varianten heißen:
-
-- A2: Definitionen und Kontexthinweis, ohne Beispiele
-- B2: Definitionen und Kontexthinweis, mit zwei gelösten Beispielen
-
-Die Beispiele stehen direkt in der Nutzereingabe. Diese Strategie wird als In-Context Learning bezeichnet. Die Beispiele sollen die gewünschte Zuordnung verdeutlichen; die Modellgewichte werden dabei nicht verändert.
-
-Die Beispielsätze gehören nicht zu den 40 Testsätzen.
-
-Die Erprobung der überarbeiteten Varianten zeigte bei den verwendeten Probesätzen keine Verbesserung. A2 und B2 wurden anschließend für die Haupttests verwendet.
-
-Die Änderungen, ihre Gründe und die Antworten der Erprobung stehen in [Erprobung der Promptvarianten](../chats/prompt-erprobung.md).
-
-## Englische Stichprobe
-
-Für die Testsätze 01–10 wurden englische Fassungen von A2 und B2 verwendet.
-
-Die Aufgabenbeschreibung und Definitionen wurden übersetzt. Die deutschen Testsätze, die deutschen Beispielsätze und die Antwortbegriffe „wörtlich“ und „metaphorisch“ blieben unverändert.
-
-Die Prompts stehen in [Englische Promptvarianten](prompts-englisch.md).
-
-## Ergänzender ChatGPT-Test
-
-Die verwendeten Sammelprompts und Antworten des ergänzenden ChatGPT-Tests sind in einem eigenen [Testprotokoll](../chats/vergleich-chatgpt.md) dokumentiert.
+Alle Tests wurden innerhalb derselben Chat-Sitzung durchgeführt. Trotz der Anweisung, vorherige Nachrichten nicht zu berücksichtigen, kann deren Einfluss nicht ausgeschlossen werden. Dies betrifft insbesondere die Varianten ohne Lösungsbeispiele, da bereits in den Probetests Beispiele behandelt wurden.
 
 ## Quellen
 
-Geprüft am 07.12.2026:
-
-- [Offizielle Modellbeschreibung](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct)
-- [Ollama-Modellseite](https://ollama.com/library/qwen2.5vl:3b)
-- [Ollama-Promptvorlage](https://ollama.com/library/qwen2.5vl:3b/blobs/a242d8dfdc8f)
+- [Offizielle Modelldokumentation – Mistral Small 4](https://huggingface.co/mistralai/Mistral-Small-4-119B-2603)
+- [Offizieller System-Prompt des Modells](https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/blob/main/SYSTEM_PROMPT.txt)
+- [Veröffentlichte Chat-Vorlage der NVFP4-Modellvariante](https://huggingface.co/mistralai/Mistral-Small-4-119B-2603-NVFP4/blob/main/chat_template.jinja)
