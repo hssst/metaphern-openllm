@@ -50,6 +50,5 @@ Das Skript erstellt seine Ausgabedateien automatisch im Ordner `auswertung/`.
 
 Das Skript wurde erfolgreich ausgeführt. Die berechneten Trefferquoten stimmen mit den dokumentierten Ergebnissen überein.
 
-Die vollständigen Ergebnisse und ihre wissenschaftliche Interpretation befinden sich in der [Ergebnisauswertung](../auswertung/README.md). Deshalb werden die zusätzlich erzeugten CSV-Dateien und Diagramme nicht separat im Repository hinterlegt.
-
+Die vollständigen Ergebnisse und ihre wissenschaftliche Interpretation befinden sich in der [Ergebnisauswertung](../auswertung/README.md). 
 Das Skript dient ausschließlich der Auswertung und führt keine neuen Modelltests durch.
