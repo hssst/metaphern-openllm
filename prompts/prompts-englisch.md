@@ -6,8 +6,6 @@ Mit den englischen Promptvarianten wird stichprobenartig untersucht, ob die Spra
 
 Dafür werden die Testsätze 01 bis 10 aus dem Datensatz verwendet. Die Aufgabenanweisungen werden ins Englische übersetzt, während die Testsätze, Zielwörter und Antwortkategorien auf Deutsch bleiben. Dadurch wird die Sprache der Aufgabenanweisungen verändert, ohne gleichzeitig die zu untersuchenden Wortverwendungen zu verändern.
 
-Die Reihenfolge der ausgewählten Testsätze entspricht ihrer relativen Reihenfolge im deutschen Haupttest.
-
 ## A-EN – Englischer Prompt ohne Beispiele
 
 ```text
