@@ -1,125 +1,194 @@
-# Wörtlich oder metaphorisch? Eine Evaluation eines OpenLLMs
+# Wörtlich oder metaphorisch? Eine Evaluation mit Mistral Small 4
 
-## Aufgabenstellung
+## 1. Aufgabenstellung
 
-In diesem Projekt untersuche ich, ob ein OpenLLM erkennen kann, ob ein angegebenes Wort in einem deutschen Satz wörtlich oder metaphorisch verwendet wird.
+Im Rahmen dieses Projekts untersuche ich die Fähigkeit eines offenen Sprachmodells, zwischen wörtlichen und metaphorischen Wortverwendungen in deutschen Sätzen zu unterscheiden.
 
-Die Forschungsfrage lautet:
+Dabei erhält das Modell jeweils einen Satz und ein darin enthaltenes Zielwort. Es soll entscheiden, ob dieses Wort im jeweiligen Kontext wörtlich oder metaphorisch verwendet wird.
 
-Wie zuverlässig erkennt ein OpenLLM wörtliche und metaphorische Wortverwendungen in deutschen Sätzen, und welchen Einfluss haben Beispiele im Prompt auf die Ergebnisse?
+### Forschungsfrage
 
-Verglichen werden zwei deutsche Promptvarianten: eine mit Definitionen ohne Beispiele und eine mit denselben Definitionen und zwei gelösten Beispielen.
+**Wie zuverlässig erkennt ein OpenLLM wörtliche und metaphorische Wortverwendungen in deutschen Sätzen, und welchen Einfluss haben Beispiele im Prompt auf die Ergebnisse?**
 
-## Modell und Arbeitsumgebung
+Ergänzend werden zwei weitere Aspekte untersucht:
 
-Verwendet wurde Qwen2.5-VL lokal über Ollama auf einem Windows-Laptop.
+- Der Einfluss deutscher und englischer Aufgabenanweisungen auf die Klassifikationsleistung.
+- Der Vergleich der Ergebnisse mit einem nicht offenen Sprachmodell.
 
-- Modellkennung: `qwen2.5vl:3b`
-- Quantisierung: Q4_K_M
-- Ollama-Version der dokumentierten Testläufe: 0.40.21
-- Temperatur bei den automatisierten Tests: 0,0001
+## 2. Modellauswahl und Arbeitsumgebung
 
-Das Modell wurde ausgewählt, weil es bereits lokal verfügbar war und Texteingaben verarbeiten kann. Dadurch konnte die Untersuchung mit der vorhandenen Arbeitsumgebung durchgeführt werden. Seine Eignung für deutsche Metaphern war Gegenstand des Experiments.
+Für die Untersuchung wird das Sprachmodell Mistral Small 4 verwendet.
 
-Die ersten Probetests wurden manuell durchgeführt. Die Haupttests und die englische Stichprobe wurden anschließend mit PowerShell-Skripten über die lokale Ollama-Schnittstelle automatisiert.
+| Merkmal | Angabe |
+| --- | --- |
+| Modell | Mistral Small 4 |
+| Modellkennung | Mistral-Small-4-119B-2603 |
+| Entwickler | Mistral AI |
+| Modellgröße | 119 Milliarden Parameter |
+| Lizenz | Apache 2.0 |
+| Arbeitsumgebung | KI-connect |
+| Reasoning-Einstellung | Hoch |
 
-Informationen zur Modelldokumentation und den Nachrichtenrollen stehen in [Modell und Promptstruktur](prompts/modell-und-promptstruktur.md).
+Das Modell wurde ausgewählt, da es mehrsprachige Aufgaben unterstützt, über KI-connect zugänglich ist und sich für die Untersuchung sprachlicher Klassifikationsaufgaben eignet.
 
-## Daten und Begründung der Auswahl
+Die Modelltests wurden manuell über die Browseroberfläche durchgeführt. Für die automatisierte Berechnung und Überprüfung der Ergebnisse wurde ein Python-Skript verwendet.
 
-Der Datensatz enthält 40 für das Projekt zusammengestellte deutsche Sätze: 20 mit wörtlicher und 20 mit metaphorischer Wortverwendung.
+Ergänzend dient ChatGPT mit der zum Testzeitpunkt angezeigten Modellbezeichnung GPT-6 Astra Mittel als nicht offenes Vergleichsmodell.
 
-Die Sätze bilden 20 Paare. In jedem Paar wird dasselbe Zielwort einmal wörtlich und einmal metaphorisch verwendet. Beispielsweise steht „Wurzeln“ sowohl für Pflanzenteile als auch für die Ursachen eines Konflikts.
+Weitere Informationen zum Modell, zur Nachrichtenstruktur und zu den verwendeten Promptstrategien befinden sich unter [Modell und Promptstruktur](prompts/modell-und-promptstruktur.md).
 
-Damit prüft die Aufgabe, ob das Modell den Satzkontext berücksichtigt, statt ein Wort grundsätzlich einer Kategorie zuzuordnen.
+## 3. Datengrundlage
 
-Die Auswahl enthält Substantive und Verben sowie verschiedene Bedeutungsbereiche, etwa Natur, Gefühle, Beziehungen und wirtschaftliche Vorgänge. Neben geläufigen übertragenen Ausdrücken enthält sie ungewöhnlichere oder poetische Formulierungen.
+Der Datensatz besteht aus 40 eigens für dieses Projekt zusammengestellten deutschen Testsätzen:
 
-Die gleich große Anzahl beider Kategorien erleichtert den Vergleich. Ein Modell, das immer „wörtlich“ antwortet, erreicht auf diesem Datensatz bereits 50 % richtige Antworten. Deshalb werden die Ergebnisse zusätzlich getrennt nach beiden Kategorien ausgewertet.
+- 20 wörtliche Wortverwendungen
+- 20 metaphorische Wortverwendungen
 
-Für jeden Satz sind das Zielwort, die erwartete Zuordnung und eine kurze Begründung festgehalten. Erwartete Zuordnungen und Begründungen wurden bei den Ollama-Tests nicht an das Modell übermittelt.
+Die Sätze bilden 20 Paare, in denen dasselbe Wort jeweils in einem wörtlichen und einem metaphorischen Kontext verwendet wird.
 
-Die Beispielsätze in den Prompts und die Sätze der vorbereitenden Erprobung gehören nicht zum Hauptdatensatz.
+Beispiel:
 
-Die Auswahl ist klein und gezielt zusammengestellt. Sie ist keine repräsentative Stichprobe deutscher Sprache. Die Untersuchung prüft Wortverwendungen in kurzen Einzelsätzen, nicht die Erkennung aller Metaphern in längeren Texten.
+| Satz | Zielwort | Erwartete Zuordnung |
+| --- | --- | --- |
+| Die Wurzeln des Baumes reichen tief in die Erde. | Wurzeln | wörtlich |
+| Die Wurzeln des Konflikts liegen in der Vergangenheit. | Wurzeln | metaphorisch |
 
-Der vollständige Datensatz steht unter [Testsätze](daten/testsaetze.md).
+Durch diese Zusammenstellung soll untersucht werden, ob das Modell den jeweiligen Satzkontext berücksichtigt, anstatt ein Wort grundsätzlich einer bestimmten Kategorie zuzuordnen.
 
-## Durchgeführtes Vorgehen
+Der Datensatz enthält Substantive und Verben aus unterschiedlichen Bedeutungsbereichen sowie geläufige und ungewöhnlichere metaphorische Formulierungen.
 
-1. Die Modelldokumentation wurde gelesen und das Modell anhand zweier Probesätze ausprobiert.
-2. Die 40 Testsätze wurden mit erwarteten Zuordnungen und Begründungen vorbereitet.
-3. Zwei Promptvarianten wurden erprobt und nach Fehlern um Definitionen und einen Hinweis auf den Satzkontext ergänzt.
-4. Alle 40 Testsätze wurden mit den festgelegten Varianten A2 und B2 getestet, insgesamt 80 Antworten.
-5. Die Testsätze 01–10 wurden zusätzlich mit englischen Anweisungen getestet, insgesamt 20 Antworten.
-6. Ergänzend wurden dieselben zehn Testsätze mit ChatGPT untersucht.
-7. Die Antworten wurden mit den erwarteten Zuordnungen verglichen und die Ergebnisse dokumentiert.
+Die gleichmäßige Verteilung beider Kategorien ermöglicht einen direkten Vergleich der Klassifikationsleistung. Eine einfache Regel, die immer dieselbe Kategorie ausgibt, würde eine Genauigkeit von 50 % erreichen.
 
-## Promptentwicklung
+Der vollständige Datensatz einschließlich der erwarteten Zuordnungen, Begründungen und Erläuterungen zur Datenauswahl befindet sich unter [Testsätze](daten/testsaetze.md).
 
-Die erste Variante A1 enthielt eine Anweisung ohne Beispiele. B1 ergänzte ein wörtliches und ein metaphorisches Beispiel.
+## 4. Vorgehensweise
 
-Nachdem beide Varianten die metaphorische Verwendung von „Last“ falsch eingeordnet hatten, wurden Definitionen und der Hinweis ergänzt, das Zielwort im gesamten Satz zu beurteilen. Daraus entstanden A2 und B2.
+Die Untersuchung wurde in mehreren Schritten durchgeführt:
 
-Die gelösten Beispiele in B1 und B2 bilden die Strategie In-Context Learning: Das Modell erhält Beispiele direkt in der Eingabe, ohne dass seine Modellgewichte verändert werden.
+1. Auswahl des Sprachmodells und Konsultation der Modelldokumentation.
+2. Zusammenstellung der Testsätze und Festlegung der erwarteten Zuordnungen.
+3. Durchführung erster Probetests.
+4. Weiterentwicklung der Prompts durch Definitionen, präzisere Anweisungen und ein einheitliches Antwortformat.
+5. Durchführung der deutschen Haupttests mit und ohne gelöste Beispiele.
+6. Ergänzende Untersuchung englischer Promptvarianten.
+7. Vergleich mit ChatGPT anhand derselben zehn ausgewählten Testsätze.
+8. Berechnung, Überprüfung und Interpretation der Ergebnisse.
 
-Die zusätzlichen Definitionen und Beispiele führten bei den verwendeten Probesätzen zu keiner beobachteten Verbesserung. Die Erprobung wird getrennt von den Haupttests dokumentiert.
+Die ersten Probetests sowie die anschließende Weiterentwicklung und Begründung der Prompts sind separat dokumentiert:
 
-- [Erste Probetests](chats/probetests.md)
-- [Erprobung und Änderungen](chats/prompt-erprobung.md)
-- [A2 ohne Beispiele](prompts/prompt-ohne-beispiele-v2.md)
-- [B2 mit Beispielen](prompts/prompt-mit-beispielen-v2.md)
+- [Probetests](chats/probetests.md)
+- [Prompt-Erprobung und Weiterentwicklung](chats/prompt-erprobung.md)
 
-## Deutsche Haupttests
+## 5. Promptstrategien und Versuchsaufbau
 
-Die 40 Sätze wurden in gemischter Reihenfolge vorgelegt. Für jeden Satz wurden A2 und B2 ausgeführt.
+Für die Untersuchung werden vier Promptvarianten verwendet.
 
-Jeder API-Aufruf enthielt ausschließlich die aktuelle Nutzereingabe mit Prompt und Testsatz, ohne vorherigen Chatverlauf. Beide Varianten verwendeten dieselben Einstellungen.
+| Variante | Sprache der Aufgabenstellung | Gelöste Beispiele | Anzahl der Testsätze |
+| --- | --- | --- | ---: |
+| A | Deutsch | Keine | 40 |
+| B | Deutsch | Zwei | 40 |
+| A-EN | Englisch | Keine | 10 |
+| B-EN | Englisch | Zwei | 10 |
 
-| Variante | Insgesamt richtig | Wörtliche Fälle richtig | Metaphorische Fälle richtig |
-| --- | --- | --- | --- |
-| A2 – ohne Beispiele | 26/40 (65 %) | 20/20 (100 %) | 6/20 (30 %) |
-| B2 – mit Beispielen | 20/40 (50 %) | 20/20 (100 %) | 0/20 (0 %) |
+Alle Varianten enthalten Definitionen der Kategorien „wörtlich“ und „metaphorisch“, eine Beschreibung der Aufgabe und Vorgaben zum Antwortformat.
 
-A2 antwortete 34-mal „wörtlich“ und sechsmal „metaphorisch“. B2 antwortete bei allen 40 Sätzen „wörtlich“.
+Die Varianten B und B-EN enthalten zusätzlich zwei gelöste Beispiele. Diese Strategie wird als In-Context Learning beziehungsweise Few-Shot Prompting bezeichnet.
 
-Die verwendeten Beispiele verbesserten die Ergebnisse in diesem Durchlauf nicht. Alle Fehler betrafen metaphorische Verwendungen, die als wörtlich eingeordnet wurden.
+Die Varianten A und A-EN enthalten innerhalb der jeweiligen Eingabe keine gelösten Beispiele. Aufgrund des gemeinsamen Chatverlaufs handelt es sich jedoch nicht um vollständig isolierte Zero-Shot-Tests.
 
-Die vollständige Tabelle und Fehlerbesprechung stehen in der [Auswertung der Haupttests](auswertung/auswertung-haupttests.md).
+Für die englischen Varianten werden die Aufgabenanweisungen ins Englische übersetzt. Die deutschen Testsätze, Zielwörter, Beispielsätze und Antwortkategorien bleiben unverändert.
 
-## Englische Stichprobe
+### Verwendete Prompts
 
-Die Testsätze 01–10 wurden mit englischen Anweisungen ohne und mit Beispielen getestet. Testsätze, Beispielsätze und Antwortbegriffe blieben deutsch.
+- [A – Deutscher Prompt ohne Beispiele](prompts/prompt-ohne-beispiele.md)
+- [B – Deutscher Prompt mit Beispielen](prompts/prompt-mit-beispielen.md)
+- [A-EN und B-EN – Englische Promptvarianten](prompts/prompts-englisch.md)
 
-Beide englischen Varianten erreichten 5/10 richtige Zuordnungen und antworteten bei allen Sätzen „wörtlich“.
+## 6. Ergebnisse
 
-Auf denselben zehn Sätzen erreichten die deutschen Varianten A2 6/10 und B2 5/10 richtige Zuordnungen. Die englischen Anweisungen verbesserten die Ergebnisse dieser Stichprobe somit nicht.
+### Deutsche Haupttests
 
-- [Englische Prompts](prompts/prompts-englisch.md)
-- [Auswertung der englischen Stichprobe](auswertung/auswertung-englisch.md)
+| Promptvariante | Korrekte Zuordnungen | Wörtlich korrekt | Metaphorisch korrekt | Genauigkeit |
+| --- | ---: | ---: | ---: | ---: |
+| A – Ohne Beispiele | 39/40 | 20/20 | 19/20 | 97,5 % |
+| B – Mit Beispielen | 39/40 | 20/20 | 19/20 | 97,5 % |
 
-## Ergänzender ChatGPT-Test
+Beide deutschen Promptvarianten erreichen dieselbe Genauigkeit und liefern identische dokumentierte Klassifikationen.
 
-Die Testsätze 01–10 wurden zusätzlich mit ChatGPT untersucht. Die angezeigte Modellbezeichnung war „GPT-6 Astra Mittel“.
+Die zusätzlichen Lösungsbeispiele führen zu keiner beobachtbaren Verbesserung der Ergebnisse.
 
-In beiden Sammeltests, ohne und mit Beispielen, stimmten alle zehn Antworten mit den erwarteten Zuordnungen überein.
+Der einzige Klassifikationsfehler in beiden Varianten betrifft die metaphorische Wortverwendung „Verantwortung tragen“, die vom Modell als wörtlich eingeordnet wird.
 
-Die Durchführung und vollständigen Sammelprompts sind im Testprotokoll dokumentiert. Die Ergebnisse beziehen sich auf diese kleine Auswahl.
+### Englische Stichprobe
 
-- [ChatGPT-Testprotokoll](chats/vergleich-chatgpt.md)
-- [Auswertung des ChatGPT-Tests](auswertung/vergleich-chatgpt.md)
+Für die englischen Promptvarianten werden die Testsätze 01–10 untersucht. Auf derselben Teilmenge werden die deutschen Ergebnisse zum Vergleich herangezogen.
 
-## Projektstruktur
+| Promptvariante | Korrekte Zuordnungen | Genauigkeit |
+| --- | ---: | ---: |
+| A – Deutsch, ohne Beispiele | 10/10 | 100 % |
+| B – Deutsch, mit Beispielen | 10/10 | 100 % |
+| A-EN – Englisch, ohne Beispiele | 10/10 | 100 % |
+| B-EN – Englisch, mit Beispielen | 10/10 | 100 % |
+
+Bei den zehn untersuchten Sätzen lässt sich kein Unterschied zwischen deutschen und englischen Aufgabenanweisungen feststellen.
+
+### Ergänzender Vergleich mit ChatGPT
+
+| Modell | Ohne Beispiele | Mit Beispielen |
+| --- | ---: | ---: |
+| Mistral Small 4 | 10/10 (100 %) | 10/10 (100 %) |
+| ChatGPT | 10/10 (100 %) | 10/10 (100 %) |
+
+Beide Modelle klassifizieren sämtliche gemeinsam untersuchten Testsätze korrekt.
+
+Aufgrund der kleinen Stichprobe und der teilweise unterschiedlichen Testbedingungen kann daraus jedoch nicht auf eine allgemeine Gleichwertigkeit beider Modelle geschlossen werden.
+
+Die vollständige Analyse einschließlich Konfusionsmatrix, Fehleranalyse, Vergleich mit den anfänglichen Erwartungen, erkennbaren Mustern und Optimierungsmöglichkeiten befindet sich unter [Ergebnisauswertung](auswertung/README.md).
+
+## 7. Methodische Einschränkungen
+
+Bei der Interpretation der Ergebnisse sind insbesondere folgende Aspekte zu berücksichtigen:
+
+- Der Datensatz umfasst lediglich 40 gezielt zusammengestellte Sätze und ist nicht repräsentativ für die gesamte metaphorische Sprache.
+- Die erwarteten Zuordnungen wurden nicht unabhängig durch mehrere Personen überprüft.
+- Die Mistral-Tests wurden innerhalb derselben Chat-Sitzung durchgeführt. Ein Einfluss vorheriger Nachrichten kann nicht ausgeschlossen werden.
+- Pro Haupttestvariante wurde ein Sammeltest durchgeführt. Die Stabilität der Ergebnisse über wiederholte Testdurchläufe wurde nicht untersucht.
+- Die englische Stichprobe und der ChatGPT-Vergleich umfassen lediglich zehn Testsätze.
+- Die Testbedingungen und internen Modellkonfigurationen beider Plattformen sind nicht vollständig vergleichbar.
+- Untersucht wird die Klassifikation vorgegebener Zielwörter und nicht die selbstständige Erkennung von Metaphern in längeren Texten.
+
+Weitere Erläuterungen zu den methodischen Einschränkungen befinden sich in der [Ergebnisauswertung](auswertung/README.md) und den jeweiligen Testprotokollen.
+
+## 8. Fazit
+
+Mistral Small 4 erreicht bei der untersuchten Klassifikationsaufgabe eine hohe Genauigkeit von 97,5 % in beiden deutschen Haupttests.
+
+Die Ergebnisse zeigen, dass das Modell bei den ausgewählten Testsätzen überwiegend erfolgreich zwischen wörtlichen und metaphorischen Wortverwendungen unterscheidet.
+
+Die zusätzlichen Beispiele im Prompt führen unter den gewählten Bedingungen zu keiner beobachtbaren Verbesserung. Auch bei der englischen Stichprobe und dem Vergleich mit ChatGPT lässt sich kein Leistungsunterschied feststellen.
+
+Die wiederholte Fehlklassifikation der Formulierung „Verantwortung tragen“ weist auf eine mögliche Schwierigkeit bei einzelnen geläufigen übertragenen Wortverwendungen hin.
+
+Aufgrund der begrenzten Datengrundlage und der methodischen Einschränkungen gelten diese Ergebnisse zunächst ausschließlich für die vorliegende Untersuchung.
+
+## 9. Projektstruktur
 
 | Ordner | Inhalt |
 | --- | --- |
-| `daten/` | Testsätze, erwartete Zuordnungen und Begründungen |
-| `prompts/` | Modelldokumentation und deutsche sowie englische Promptvarianten |
-| `chats/` | Probetests, Prompt-Erprobung, Testlauf-ZIPs und ChatGPT-Protokoll |
-| `code/` | PowerShell-Skripte zur automatisierten Durchführung |
-| `auswertung/` | Ergebnistabellen, Fehlerbesprechungen und Vergleiche |
+| [daten/](daten/) | Datensatz mit Testsätzen, Zielwörtern, erwarteten Zuordnungen und Begründungen |
+| [prompts/](prompts/) | Modelldokumentation sowie deutsche und englische Promptvarianten |
+| [chats/](chats/) | Probetests, Promptentwicklung, Modellantworten und ChatGPT-Vergleich |
+| [code/](code/) | Python-Skript zur automatisierten Berechnung und Überprüfung der Ergebnisse |
+| [auswertung/](auswertung/) | Vollständige Ergebnisauswertung, Konfusionsmatrix, Fehleranalyse, Vergleiche und Fazit |
 
-Die ZIP-Dateien unter `chats/` enthalten vollständige Eingaben, Modellantworten und Angaben zu den Testläufen. Zur Ansicht der einzelnen Dateien müssen sie heruntergeladen und entpackt werden.
+Die verwendeten Prompts, dokumentierten Modellantworten und erwarteten Zuordnungen sind getrennt voneinander abgelegt. Dadurch können die Ergebnisse nachvollzogen und mithilfe des Auswertungsskripts überprüft werden.
 
-## Grenzen und Projektstand
-...folgt...
+## 10. Reproduzierbarkeit der Auswertung
+
+Das Python-Skript [auswerten.py](code/auswerten.py) liest die dokumentierten Modellantworten und vergleicht diese mit den erwarteten Zuordnungen aus dem Datensatz.
+
+Es berechnet die Gesamtgenauigkeit, die Genauigkeit nach Kategorien und identifiziert fehlerhafte Klassifikationen.
+
+Das Skript führt keine neuen Modellanfragen aus. Es dient ausschließlich der Auswertung der bereits dokumentierten Antworten.
+
+Weitere Informationen zur Funktionsweise und Ausführung befinden sich unter [Code zur Ergebnisauswertung](code/README.md).
