@@ -235,8 +235,6 @@ Der wiederholt auftretende Fehler bei „Verantwortung tragen“ verdeutlicht, d
 
 Insgesamt zeigen die Ergebnisse, dass Mistral Small 4 für die untersuchte Klassifikationsaufgabe unter den gewählten Bedingungen gut geeignet ist.
 
-Aufgrund der begrenzten Datengrundlage, der gemeinsamen Chat-Sitzung und der fehlenden Wiederholungsdurchläufe lassen sich die Ergebnisse jedoch nicht auf die Metaphernerkennung im Allgemeinen übertragen.
-
 ## 11. Datengrundlage und Testprotokolle
 
 - [Datensatz](../daten/testsaetze.md)
