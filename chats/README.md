@@ -33,8 +33,4 @@ Die Probetests und Einzelvorversuche werden nicht in die Trefferquoten der Haupt
 
 ## Methodische Hinweise
 
-Die Tests wurden für jedes Modell innerhalb derselben jeweiligen Chat-Sitzung durchgeführt. Ein Einfluss vorheriger Nachrichten kann trotz entsprechender Anweisungen nicht ausgeschlossen werden.
-
 Die englischen Promptvarianten und der ChatGPT-Vergleich verwenden nur die Testsätze 01–10. Für direkte Vergleiche wird daher ausschließlich diese gemeinsame Teilmenge berücksichtigt.
-
-Die Testprotokolle enthalten die dokumentierten Prompts und Modellantworten. Besonderheiten und Einschränkungen der einzelnen Testdurchläufe werden in den jeweiligen Dateien beschrieben.
