@@ -63,8 +63,6 @@ Der vollständige Prompt einschließlich aller Testsätze befindet sich in [prom
 30 metaphorisch
 ```
 
-Hinweis zur Dokumentation: Die Antwort zu Satz 30 wurde separat ergänzt. Es lässt sich anhand der vorliegenden Dokumentation nicht eindeutig feststellen, ob diese Antwort bereits in der ursprünglichen Modellausgabe enthalten war oder erst nachträglich ausgegeben wurde.
-
 ### Ergebnis
 
 - Richtige Zuordnungen: 39 von 40
