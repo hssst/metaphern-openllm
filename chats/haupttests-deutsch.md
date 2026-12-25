@@ -157,7 +157,3 @@ Eine mögliche Erklärung für die falsche Zuordnung ist, dass es sich um eine g
 ## Zusammenfassung
 
 Beide Promptvarianten erreichen dieselbe Genauigkeit und liefern für alle Testsätze dieselben dokumentierten Klassifikationen. Durch die zusätzlichen Lösungsbeispiele konnte in dieser Untersuchung keine Verbesserung der Genauigkeit festgestellt werden.
-
-Da beide Tests innerhalb derselben Chat-Sitzung durchgeführt wurden, kann ein Einfluss vorheriger Nachrichten auf die Ergebnisse nicht ausgeschlossen werden.
-
-Die Ergebnisse beziehen sich ausschließlich auf die untersuchten Testsätze und die gewählten Testbedingungen.
