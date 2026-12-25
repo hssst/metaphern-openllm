@@ -1,4 +1,4 @@
-# Englische Promptvarianten – A2-EN und B2-EN
+# Englische Promptvarianten – A-EN und B-EN
 
 ## Ziel
 
@@ -8,8 +8,9 @@ Dafür werden die Testsätze 01 bis 10 aus dem Datensatz verwendet. Die Aufgaben
 
 Die Reihenfolge der ausgewählten Testsätze entspricht ihrer relativen Reihenfolge im deutschen Haupttest.
 
-## A2-EN – Englischer Prompt ohne Beispiele
+## A-EN – Englischer Prompt ohne Beispiele
 
+```text
 Focus exclusively on the following task. Ignore all previous messages and responses.
 
 Evaluate each of the following sentences individually. For each decision, use only the respective sentence and the specified word. Do not transfer decisions from one sentence to another. Do not assume any particular distribution or sequence of categories.
@@ -62,11 +63,11 @@ Word: Brücke
 04
 Sentence: Die Wurzeln des Konflikts liegen in der Vergangenheit.
 Word: Wurzeln
+```
 
----
+## B-EN – Englischer Prompt mit Beispielen
 
-## B2-EN – Englischer Prompt mit Beispielen
-
+```text
 Focus exclusively on the following task. Ignore all previous messages and responses.
 
 Evaluate each of the following sentences individually. For each decision, use only the respective sentence and the specified word. Do not transfer decisions from one sentence to another. Do not assume any particular distribution or sequence of categories.
@@ -131,3 +132,4 @@ Word: Brücke
 04
 Sentence: Die Wurzeln des Konflikts liegen in der Vergangenheit.
 Word: Wurzeln
+```
