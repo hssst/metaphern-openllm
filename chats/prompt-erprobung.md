@@ -62,6 +62,8 @@ Bei metaphorischen Wortverwendungen wurden mehr Schwierigkeiten erwartet als bei
 
 Außerdem wurde angenommen, dass die beiden gelösten Beispiele dem Modell bei der Einordnung helfen könnten.
 
+Da Mistral Small 4 sowohl Deutsch als auch Englisch unterstützt, wurde von mir auch erwartet, dass die Sprache der Aufgabenanweisungen keinen wesentlichen Einfluss auf die Klassifikationsleistung hat.
+
 Diese Erwartungen werden anschließend mit den tatsächlichen Ergebnissen verglichen.
 
 ## 6. Methodische Einschränkungen
