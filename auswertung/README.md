@@ -190,7 +190,6 @@ Für weiterführende Untersuchungen bieten sich folgende Möglichkeiten an:
 | Differenziertere Definition metaphorischer Wortverwendungen | Prüfung, ob eine ausführlichere Erklärung die Unterscheidung erleichtert. |
 | Gezielte Beispiele für konventionalisierte Metaphern | Untersuchung, ob zusätzliche Beispiele bei geläufigen übertragenen Ausdrücken helfen. |
 | Erweiterung des Datensatzes | Berücksichtigung vielfältigerer und schwierigerer metaphorischer Wortverwendungen. |
-| Unabhängige Chat-Sitzungen | Reduzierung des möglichen Einflusses vorheriger Nachrichten. |
 | Wiederholte Testdurchläufe | Untersuchung der Stabilität und Reproduzierbarkeit der Modellantworten. |
 | Einheitliche Bedingungen beim Modellvergleich | Verbesserung der Vergleichbarkeit zwischen Mistral Small 4 und ChatGPT. |
 
