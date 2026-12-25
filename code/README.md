@@ -1,88 +1,58 @@
 # Code zur Ergebnisauswertung
 
-## Durchführung der Modelltests
+## Warum wurde Python verwendet?
 
-Die Tests mit Mistral Small 4 wurden manuell über die Browseroberfläche von KI-connect durchgeführt. Auch die ergänzenden Tests mit ChatGPT erfolgten manuell.
+Die Modelltests wurden manuell über KI-connect und ChatGPT durchgeführt. Python wurde lediglich verwendet, um die erhaltenen Modellantworten auszuwerten und die berechneten Ergebnisse zu überprüfen.
 
-Für die Datenerstellung, Promptgenerierung und Durchführung der Modellanfragen wurden keine automatisierten Skripte eingesetzt.
+## Was macht das Skript?
 
-## Automatisierte Ergebnisauswertung
+Das Python-Skript [auswerten.py](auswerten.py) vergleicht die Modellantworten mit den erwarteten Zuordnungen aus dem Datensatz.
 
-Das Python-Skript [auswerten.py](auswerten.py) dient der systematischen Auswertung der dokumentierten Modellantworten.
+Beispiel:
 
-Es liest die erwarteten Zuordnungen aus dem Datensatz und vergleicht diese mit den tatsächlichen Modellantworten anhand der jeweiligen Satznummern.
+| Satznummer | Erwartete Zuordnung | Modellantwort | Ergebnis |
+| --- | --- | --- | --- |
+| 19 | wörtlich | wörtlich | richtig |
+| 20 | metaphorisch | wörtlich | falsch |
 
-## Eingabedateien
+Das Skript führt diesen Vergleich für alle dokumentierten Haupttests durch und berechnet:
 
-- [testsaetze.md](../daten/testsaetze.md): Testsätze und erwartete Zuordnungen.
-- [haupttests-deutsch.md](../chats/haupttests-deutsch.md): Antworten der deutschen Mistral-Tests.
-- [haupttests-englisch.md](../chats/haupttests-englisch.md): Antworten der englischen Mistral-Tests.
-- [vergleich-chatgpt.md](../chats/vergleich-chatgpt.md): Antworten der ergänzenden ChatGPT-Tests.
+- Anzahl richtiger und falscher Antworten
+- Gesamtgenauigkeit
+- Genauigkeit bei wörtlichen und metaphorischen Wortverwendungen
+- Ergebnisse für die gemeinsamen zehn Testsätze
 
-## Funktionen des Skripts
+Außerdem erstellt das Skript Tabellen im CSV-Format und Diagramme.
 
-- Einlesen der erwarteten Zuordnungen und Modellantworten.
-- Prüfung auf fehlende, zusätzliche oder doppelte Satznummern.
-- Prüfung der verwendeten Antwortkategorien.
-- Berechnung der Gesamtgenauigkeit.
-- Berechnung der Genauigkeit getrennt nach wörtlichen und metaphorischen Wortverwendungen.
-- Identifikation fehlerhafter Klassifikationen.
-- Vergleich der Ergebnisse anhand der gemeinsamen Testsätze 01–10.
-- Erstellung von CSV-Dateien und Diagrammen.
+## Welche Dateien werden verwendet?
 
-Die Genauigkeit wird berechnet, indem die Anzahl korrekter Zuordnungen durch die Anzahl der untersuchten Fälle geteilt und mit 100 multipliziert wird.
+- [Datensatz mit erwarteten Zuordnungen](../daten/testsaetze.md)
+- [Deutsche Mistral-Tests](../chats/haupttests-deutsch.md)
+- [Englische Mistral-Tests](../chats/haupttests-englisch.md)
+- [ChatGPT-Tests](../chats/vergleich-chatgpt.md)
 
-Die Probetests und Einzelvorversuche werden nicht in die Berechnung einbezogen.
+## Wie wird das Skript ausgeführt?
 
-## Voraussetzungen
+Voraussetzung ist eine Python-Installation mit der Bibliothek Matplotlib.
 
-- Python 3
-- Python-Bibliothek Matplotlib
-- Vollständiges, lokal verfügbares Projektverzeichnis
-
-Matplotlib kann mit folgendem Befehl installiert werden:
+Installation der benötigten Bibliothek:
 
 ```bash
 python -m pip install matplotlib
 ```
 
-## Ausführung
-
-Das Skript kann aus dem Hauptverzeichnis des Projekts gestartet werden:
+Ausführung im Hauptverzeichnis des Projekts:
 
 ```bash
 python code/auswerten.py
 ```
 
-Es werden keine neuen Modellanfragen durchgeführt. Die vorhandenen Datensatz- und Testprotokolldateien bleiben unverändert.
+Das Skript erstellt seine Ausgabedateien automatisch im Ordner `auswertung/`.
 
-## Erzeugte Ausgabedateien
+## Ergebnisse
 
-Das Skript erstellt folgende Dateien im Ordner `auswertung/`:
+Das Skript wurde erfolgreich ausgeführt. Die berechneten Trefferquoten stimmen mit den dokumentierten Ergebnissen überein.
 
-| Datei | Inhalt |
-| --- | --- |
-| `ergebnisse.csv` | Berechnete Trefferquoten aller sechs Testvarianten |
-| `fehler.csv` | Übersicht der fehlerhaften Klassifikationen |
-| `genauigkeit.png` | Gesamtgenauigkeit der einzelnen Testvarianten |
-| `kategorien.png` | Genauigkeit nach wörtlicher und metaphorischer Wortverwendung |
-| `vergleich.png` | Vergleich anhand der gemeinsamen Testsätze 01–10 |
+Die vollständigen Ergebnisse und ihre wissenschaftliche Interpretation befinden sich in der [Ergebnisauswertung](../auswertung/README.md). Deshalb werden die zusätzlich erzeugten CSV-Dateien und Diagramme nicht separat im Repository hinterlegt.
 
-Bei einer erneuten Ausführung werden diese Ausgabedateien neu erzeugt und gegebenenfalls überschrieben.
-
-## Überprüfung
-
-Das Skript wurde mit den dokumentierten Modellantworten und dem vollständigen Datensatz erfolgreich ausgeführt.
-
-| Testvariante | Korrekte Zuordnungen | Genauigkeit |
-| --- | --- | --- |
-| Mistral A | 39/40 | 97,5 % |
-| Mistral B | 39/40 | 97,5 % |
-| Mistral A-EN | 10/10 | 100 % |
-| Mistral B-EN | 10/10 | 100 % |
-| ChatGPT ohne Beispiele | 10/10 | 100 % |
-| ChatGPT mit Beispielen | 10/10 | 100 % |
-
-Die berechneten Ergebnisse stimmen mit den dokumentierten Ergebnissen der Testprotokolle überein.
-
-Die weiterführende Interpretation der Ergebnisse und die Diskussion der methodischen Einschränkungen erfolgen im Ordner [auswertung](../auswertung/).
+Das Skript dient ausschließlich der Auswertung und führt keine neuen Modelltests durch.
