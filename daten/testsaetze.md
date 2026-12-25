@@ -1,7 +1,6 @@
 # Testsätze
 
-Der Datensatz umfasst 40 eigens für dieses Projekt zusammengestellte deutsche Sätze: 20 mit wörtlicher und 20 mit metaphorischer Wortverwendung. Die erwarteten Zuordnungen wurden von mir geprüft.
-
+Der Datensatz umfasst 40 eigens für dieses Projekt zusammengestellte deutsche Sätze: 20 mit wörtlicher und 20 mit metaphorischer Wortverwendung.
 Die Sätze bilden 20 Paare mit jeweils demselben untersuchten Wort. In den deutschen Haupttests wurden alle 40 Testsätze gemeinsam in gemischter Reihenfolge über die Browseroberfläche von KI-connect an Mistral Small 4 übermittelt.
 
 Die Tests wurden innerhalb derselben Chat-Sitzung durchgeführt. Das Modell wurde ausdrücklich angewiesen, vorherige Nachrichten nicht zu berücksichtigen und jeden Satz unabhängig zu bewerten.
