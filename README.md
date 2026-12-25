@@ -33,7 +33,7 @@ Das Modell wurde ausgewählt, da es mehrsprachige Aufgaben unterstützt, über K
 
 Die Modelltests wurden manuell über die Browseroberfläche durchgeführt. Für die automatisierte Berechnung und Überprüfung der Ergebnisse wurde ein Python-Skript verwendet.
 
-Ergänzend dient ChatGPT mit der zum Testzeitpunkt angezeigten Modellbezeichnung GPT-6 Astra Mittel als nicht offenes Vergleichsmodell.
+Ergänzend dient ChatGPT mit GPT-6 Astra Mittel als nicht offenes Vergleichsmodell.
 
 Weitere Informationen zum Modell, zur Nachrichtenstruktur und zu den verwendeten Promptstrategien befinden sich unter [Modell und Promptstruktur](prompts/modell-und-promptstruktur.md).
 
