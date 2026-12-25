@@ -203,17 +203,7 @@ Der Datensatz umfasst lediglich 40 gezielt zusammengestellte Sätze. Er stellt k
 
 Die erwarteten Zuordnungen wurden nicht unabhängig durch mehrere Personen überprüft. Insbesondere bei konventionalisierten Metaphern kann die Einordnung von der verwendeten Definition abhängen.
 
-### Einfluss des Chatverlaufs
-
-Die Mistral-Tests wurden innerhalb derselben Chat-Sitzung durchgeführt. Trotz der ausdrücklichen Anweisung, frühere Nachrichten nicht zu berücksichtigen, kann deren Einfluss nicht ausgeschlossen werden.
-
-Die Promptvarianten ohne Beispiele enthalten zwar keine gelösten Beispiele in der jeweiligen Eingabe, stellen jedoch aufgrund des vorangegangenen Chatverlaufs keine vollständig isolierten Zero-Shot-Tests dar.
-
-Auch die englischen Tests enthalten Sätze, die bereits in den vorausgegangenen deutschen Haupttests bearbeitet wurden.
-
 ### Dokumentation der Modellantworten
-
-Bei der Variante A wurde die Antwort zu Satz 30 separat in die Dokumentation aufgenommen. Es konnte nicht eindeutig festgestellt werden, ob diese bereits in der ursprünglichen Modellausgabe enthalten war oder erst nachträglich ausgegeben wurde.
 
 Die berechnete Trefferquote berücksichtigt die vollständig dokumentierten 40 Antworten.
 
