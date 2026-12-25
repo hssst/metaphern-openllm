@@ -1,13 +1,14 @@
-# B2 – Deutscher Prompt mit Beispielen
+# B – Deutscher Prompt mit Beispielen
 
 ## Ziel
 
 Untersuchung, ob zwei gelöste Beispiele im Prompt die Fähigkeit von Mistral Small 4 verbessern, zwischen wörtlichen und metaphorischen Wortverwendungen zu unterscheiden.
 
-Im Vergleich zu A2 wird die Strategie des In-Context Learning eingesetzt. Dazu werden eine wörtliche und eine metaphorische Verwendung desselben Wortes als Beispiele vorgegeben. Die Aufgabenstellung, die Testsätze und deren Reihenfolge bleiben unverändert.
+Im Vergleich zu Variante A wird die Strategie des In-Context Learning eingesetzt. Dazu werden eine wörtliche und eine metaphorische Verwendung desselben Wortes als Beispiele vorgegeben. Die Aufgabenstellung, die Testsätze und deren Reihenfolge bleiben unverändert.
 
 ## Verwendeter Prompt
 
+```text
 Bearbeite ausschließlich die folgende Aufgabe. Berücksichtige frühere Nachrichten und Antworten nicht.
 
 Bewerte jeden der folgenden Sätze einzeln. Nutze für jede Entscheidung nur den jeweiligen Satz und das dazu angegebene Wort. Übertrage keine Entscheidung von einem Satz auf einen anderen. Gehe nicht von einer bestimmten Verteilung oder Reihenfolge der Kategorien aus.
@@ -192,3 +193,4 @@ Wort: zugefroren
 30
 Satz: Viel Geld fließt in das neue Projekt.
 Wort: fließt
+```
