@@ -17,8 +17,6 @@ Ergänzend zu den deutschen Haupttests wurde untersucht, ob eine englischsprachi
 
 Für beide englischen Promptvarianten wurden die Testsätze 01–10 des Hauptdatensatzes in derselben gemischten Reihenfolge verwendet. Die Auswahl enthält fünf wörtliche und fünf metaphorische Wortverwendungen.
 
-Die Reihenfolge entspricht der relativen Reihenfolge dieser zehn Testsätze in den deutschen Haupttests.
-
 Die Aufgabenstellung wurde ins Englische übersetzt. Die Testsätze, Antwortkategorien und gelösten Beispiele blieben deutsch.
 
 ## Test A-EN – Ohne Beispiele
@@ -103,14 +101,8 @@ Bei dieser Teilmenge konnte weder durch die englischsprachige Aufgabenstellung n
 
 Die englischen Tests umfassen lediglich zehn Testsätze. Ein Vergleich der Genauigkeit mit dem vollständigen deutschen Datensatz aus 40 Sätzen ist daher nur eingeschränkt aussagekräftig.
 
-Die englischen Tests wurden innerhalb derselben Chat-Sitzung wie die deutschen Haupttests durchgeführt. Da dem Modell die untersuchten Sätze bereits zuvor vorgelegt wurden, kann ein Einfluss früherer Nachrichten nicht ausgeschlossen werden.
-
-Obwohl die relative Reihenfolge der zehn Testsätze beibehalten wurde, unterscheiden sich die deutschen und englischen Haupttests hinsichtlich des Umfangs der jeweiligen Sammelprompts.
-
 ## Zusammenfassung
 
 Beide englischen Promptvarianten erreichen bei der untersuchten Teilmenge eine Genauigkeit von 100 %. Alle zehn Testsätze wurden unabhängig von der Sprache der Aufgabenstellung und der Vorgabe gelöster Beispiele korrekt klassifiziert.
-
-Aufgrund der kleinen Stichprobe und der gemeinsamen Chat-Sitzung lassen sich daraus keine allgemeinen Aussagen über den Einfluss der Promptsprache ableiten.
 
 Die weiterführende Interpretation der Ergebnisse befindet sich in der [Ergebnisauswertung](../auswertung/README.md).
