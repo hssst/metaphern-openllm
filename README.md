@@ -150,11 +150,7 @@ Die vollständige Analyse einschließlich Konfusionsmatrix, Fehleranalyse, Vergl
 Bei der Interpretation der Ergebnisse sind insbesondere folgende Aspekte zu berücksichtigen:
 
 - Der Datensatz umfasst lediglich 40 gezielt zusammengestellte Sätze und ist nicht repräsentativ für die gesamte metaphorische Sprache.
-- Die erwarteten Zuordnungen wurden nicht unabhängig durch mehrere Personen überprüft.
-- Die Mistral-Tests wurden innerhalb derselben Chat-Sitzung durchgeführt. Ein Einfluss vorheriger Nachrichten kann nicht ausgeschlossen werden.
-- Pro Haupttestvariante wurde ein Sammeltest durchgeführt. Die Stabilität der Ergebnisse über wiederholte Testdurchläufe wurde nicht untersucht.
 - Die englische Stichprobe und der ChatGPT-Vergleich umfassen lediglich zehn Testsätze.
-- Die Testbedingungen und internen Modellkonfigurationen beider Plattformen sind nicht vollständig vergleichbar.
 - Untersucht wird die Klassifikation vorgegebener Zielwörter und nicht die selbstständige Erkennung von Metaphern in längeren Texten.
 
 Weitere Erläuterungen zu den methodischen Einschränkungen befinden sich in der [Ergebnisauswertung](auswertung/README.md) und den jeweiligen Testprotokollen.
