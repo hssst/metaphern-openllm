@@ -1,4 +1,4 @@
-# A2 – Deutscher Prompt ohne Beispiele
+# A – Deutscher Prompt ohne Beispiele
 
 ## Ziel
 
@@ -6,6 +6,7 @@ Untersuchung, wie zuverlässig Mistral Small 4 zwischen wörtlichen und metaphor
 
 ## Verwendeter Prompt
 
+```text
 Bearbeite ausschließlich die folgende Aufgabe. Berücksichtige frühere Nachrichten und Antworten nicht.
 
 Bewerte jeden der folgenden Sätze einzeln. Nutze für jede Entscheidung nur den jeweiligen Satz und das dazu angegebene Wort. Übertrage keine Entscheidung von einem Satz auf einen anderen. Gehe nicht von einer bestimmten Verteilung oder Reihenfolge der Kategorien aus.
@@ -178,3 +179,4 @@ Wort: zugefroren
 30
 Satz: Viel Geld fließt in das neue Projekt.
 Wort: fließt
+```
