@@ -108,12 +108,6 @@ Das Modell ordnet beide Verwendungen desselben Wortes derselben Kategorie zu, ob
 
 Eine mögliche Erklärung für die abweichende Modellantwort ist, dass „Verantwortung tragen“ eine geläufige und konventionalisierte übertragene Wortverwendung darstellt. Solche Ausdrücke werden im alltäglichen Sprachgebrauch möglicherweise weniger deutlich als bildlich wahrgenommen.
 
-Da das Modell entsprechend der Aufgabenstellung keine Begründungen ausgeben sollte, lässt sich die tatsächliche Ursache der Klassifikation jedoch nicht feststellen.
-
-Aus einem einzelnen fehlerhaft klassifizierten Satz kann außerdem nicht auf eine allgemeine Schwäche bei konventionalisierten Metaphern geschlossen werden.
-
-Die erwartete Zuordnung wurde nach der Durchführung der Tests nicht verändert.
-
 ## 5. Auswertung der englischen Promptvarianten
 
 Für die englische Stichprobe wurden die Testsätze 01–10 verwendet. Die Aufgabenanweisungen wurden ins Englische übersetzt, während die Testsätze, Zielwörter, Beispielsätze und Antwortkategorien deutsch blieben.
