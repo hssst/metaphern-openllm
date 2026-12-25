@@ -131,7 +131,7 @@ Auch kann aufgrund der vollständigen Übereinstimmung mit den erwarteten Zuordn
 
 ## 6. Vergleich mit ChatGPT
 
-Ergänzend wurde ChatGPT als nicht offenes Vergleichsmodell untersucht. Die angezeigte Modellbezeichnung zum Zeitpunkt der Durchführung war GPT-6 Astra Mittel.
+Ergänzend wurde ChatGPT als nicht offenes Vergleichsmodell untersucht (GPT-6 Astra Mittel).
 
 Für den Vergleich werden dieselben zehn Testsätze berücksichtigt.
 
