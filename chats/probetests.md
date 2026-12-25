@@ -69,6 +69,4 @@ Aufgrund der geringen Anzahl an Beispielen lassen sich daraus noch keine allgeme
 
 Die beiden Sätze sind nicht Bestandteil des Hauptdatensatzes. Sie wurden anschließend als gelöste Beispiele in den Promptvarianten mit Beispielen verwendet.
 
-Da die Probetests und Haupttests innerhalb derselben Chat-Sitzung durchgeführt wurden, kann ein Einfluss der Probetests auf spätere Modellantworten nicht ausgeschlossen werden.
-
 Die anschließende Weiterentwicklung der Prompts wird in [prompt-erprobung.md](prompt-erprobung.md) dokumentiert.
