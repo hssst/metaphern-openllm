@@ -7,8 +7,6 @@ Die Tests wurden innerhalb derselben Chat-Sitzung durchgeführt. Das Modell wurd
 
 Die erwarteten Zuordnungen und Begründungen dienen ausschließlich der Auswertung und wurden dem Modell nicht als Teil des Testdatensatzes übermittelt.
 
-Die Sätze der beiden Probetests, die zugleich als gelöste Beispiele in den Prompts mit Beispielen verwendet wurden, gehören nicht zu diesem Datensatz.
-
 ## Begründung der Datenauswahl
 
 Durch die Satzpaare wird dasselbe Wort in unterschiedlichen Zusammenhängen untersucht. Damit lässt sich prüfen, ob das Modell den Kontext berücksichtigt, statt ein Wort grundsätzlich als wörtlich oder metaphorisch einzuordnen.
