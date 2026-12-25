@@ -19,9 +19,7 @@ Die Modelldokumentation unterscheidet verschiedene Nachrichtenrollen:
 - User: Aufgabenstellung und Eingaben der Nutzerin bzw. des Nutzers.
 - Assistant: Vom Modell erzeugte Antworten.
 
-In der veröffentlichten Chat-Vorlage werden Systemanweisungen durch `[SYSTEM_PROMPT]` und `[/SYSTEM_PROMPT]` sowie Nutzereingaben durch `[INST]` und `[/INST]` gekennzeichnet.
-
-Da die Untersuchung über die Browseroberfläche von KI-connect durchgeführt wurde, wurden die Prompts als gewöhnliche Nutzernachrichten eingegeben. Es wurde kein eigener System-Prompt festgelegt. Die tatsächlich serverseitig verwendeten Systemanweisungen und die interne Aufbereitung der Nachrichten konnten nicht überprüft werden.
+Da die Untersuchung über die Browseroberfläche von KI-connect durchgeführt wurde, wurden die Prompts als gewöhnliche Nutzernachrichten eingegeben.
 
 ## Aufbau der verwendeten Prompts
 
@@ -43,16 +41,6 @@ Die Prompts der Haupttests enthalten folgende Bestandteile:
 | A-EN | Englisch | Keine | 10 |
 | B-EN | Englisch | Zwei | 10 |
 
-Bei den Varianten A und A-EN enthält der jeweilige Prompt keine gelösten Beispiele (Zero-Shot-Strategie). Bei den Varianten B und B-EN werden zwei gelöste Beispiele vorgegeben (Few-Shot-Strategie).
+Bei den Varianten A und A-EN enthält der jeweilige Prompt keine gelösten Beispiele. Bei den Varianten B und B-EN werden zwei gelöste Beispiele vorgegeben.
 
 Die Testsätze und Antwortkategorien bleiben bei allen Varianten deutsch.
-
-## Methodische Einschränkungen
-
-Alle Tests wurden innerhalb derselben Chat-Sitzung durchgeführt. Trotz der Anweisung, vorherige Nachrichten nicht zu berücksichtigen, kann deren Einfluss nicht ausgeschlossen werden. Dies betrifft insbesondere die Varianten ohne Lösungsbeispiele, da bereits in den Probetests Beispiele behandelt wurden.
-
-## Quellen
-
-- [Offizielle Modelldokumentation – Mistral Small 4](https://huggingface.co/mistralai/Mistral-Small-4-119B-2603)
-- [Offizieller System-Prompt des Modells](https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/blob/main/SYSTEM_PROMPT.txt)
-- [Veröffentlichte Chat-Vorlage der NVFP4-Modellvariante](https://huggingface.co/mistralai/Mistral-Small-4-119B-2603-NVFP4/blob/main/chat_template.jinja)
