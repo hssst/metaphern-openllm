@@ -152,7 +152,7 @@ In beiden Haupttests wurde derselbe Satz abweichend von der erwarteten Zuordnung
 
 Die erwartete Zuordnung basiert darauf, dass Verantwortung als tragbare Last dargestellt wird.
 
-Da das Modell keine Begründungen ausgeben sollte, lässt sich die genaue Ursache der abweichenden Klassifikation nicht feststellen. Eine mögliche Erklärung ist, dass es sich um eine geläufige übertragene Wortverwendung handelt.
+Eine mögliche Erklärung für die falsche Zuordnung ist, dass es sich um eine geläufige übertragene Wortverwendung handelt.
 
 ## Zusammenfassung
 
