@@ -94,7 +94,7 @@ Alle Varianten enthalten Definitionen der Kategorien „wörtlich“ und „meta
 
 Die Varianten B und B-EN enthalten zusätzlich zwei gelöste Beispiele. Diese Strategie wird als In-Context Learning beziehungsweise Few-Shot Prompting bezeichnet.
 
-Die Varianten A und A-EN enthalten innerhalb der jeweiligen Eingabe keine gelösten Beispiele. Aufgrund des gemeinsamen Chatverlaufs handelt es sich jedoch nicht um vollständig isolierte Zero-Shot-Tests.
+Die Varianten A und A-EN enthalten innerhalb der jeweiligen Eingabe keine gelösten Beispiele.
 
 Für die englischen Varianten werden die Aufgabenanweisungen ins Englische übersetzt. Die deutschen Testsätze, Zielwörter, Beispielsätze und Antwortkategorien bleiben unverändert.
 
