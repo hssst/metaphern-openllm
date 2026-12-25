@@ -35,7 +35,7 @@ Die Modelltests wurden manuell über die Browseroberfläche durchgeführt. Für 
 
 Ergänzend dient ChatGPT mit GPT-6 Astra Mittel als nicht offenes Vergleichsmodell.
 
-Weitere Informationen zum Modell, zur Nachrichtenstruktur und zu den verwendeten Promptstrategien befinden sich unter [Modell und Promptstruktur](prompts/modell-und-promptstruktur.md).
+Weitere Informationen zum Modell und zu den verwendeten Promptstrategien befinden sich unter [Modell und Promptstruktur](prompts/modell-und-promptstruktur.md).
 
 ## 3. Datengrundlage
 
