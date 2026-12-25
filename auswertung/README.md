@@ -42,8 +42,6 @@ Die Probetests und Einzelvorversuche werden nicht in die Trefferquoten eingerech
 | ChatGPT | Deutsch, ohne Beispiele | 10/10 | 0 | 100 % |
 | ChatGPT | Deutsch, mit Beispielen | 10/10 | 0 | 100 % |
 
-Die deutschen Haupttests und die ergänzenden Stichproben unterscheiden sich im Umfang. Für direkte Vergleiche zwischen Promptsprachen beziehungsweise Modellen werden deshalb ausschließlich die gemeinsamen Testsätze 01–10 berücksichtigt.
-
 ## 4. Auswertung der deutschen Haupttests
 
 ### 4.1 Einfluss gelöster Beispiele
