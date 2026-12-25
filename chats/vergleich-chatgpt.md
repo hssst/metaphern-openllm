@@ -16,7 +16,6 @@ Zusätzlich wurde das Modell aufgefordert, jeden Satz einzeln zu bewerten, keine
 
 ## Modell und Testumfang
 
-- Testdatum: 11.12.2026
 - Anwendung: ChatGPT
 - Angezeigte Modellbezeichnung: GPT-6 Astra Mittel
 - Testsätze: 01–10 aus dem deutschen Testdatensatz
