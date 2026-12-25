@@ -21,9 +21,6 @@ Für die Haupttests wurde der ursprüngliche Prompt erweitert, da mehrere Sätze
 | Definition der beiden Kategorien | Verdeutlichung der zugrunde liegenden Unterscheidung zwischen wörtlicher und metaphorischer Wortverwendung. |
 | Anweisung zur unabhängigen Bewertung jedes Satzes | Vermeidung einer Übertragung von Entscheidungen zwischen den Testsätzen. |
 | Anweisung, keine bestimmte Kategorienverteilung anzunehmen | Vermeidung von Entscheidungen anhand vermuteter Antwortmuster. |
-| Ausgabe der Satznummer und Kategorie | Eindeutige Zuordnung der Antworten zu den Testsätzen. |
-| Beibehaltung der vorgegebenen Reihenfolge | Erleichterung der anschließenden Auswertung. |
-| Verzicht auf Begründungen | Einheitliches und übersichtliches Antwortformat. |
 
 Diese Änderungen wurden vorgenommen, um die Aufgabenstellung zu präzisieren und die Modellantworten systematisch auswerten zu können.
 
@@ -68,10 +65,6 @@ Außerdem wurde angenommen, dass die beiden gelösten Beispiele dem Modell bei d
 Diese Erwartungen werden anschließend mit den tatsächlichen Ergebnissen verglichen.
 
 ## 6. Methodische Einschränkungen
-
-Die Probetests und Haupttests wurden innerhalb derselben Chat-Sitzung durchgeführt. Obwohl das Modell ausdrücklich angewiesen wurde, vorherige Nachrichten und Antworten nicht zu berücksichtigen, kann ein Einfluss des bisherigen Chatverlaufs nicht ausgeschlossen werden.
-
-Die Varianten ohne Beispiele enthalten zwar keine gelösten Beispiele im jeweiligen Prompt, stellen aufgrund des gemeinsamen Chatverlaufs jedoch keine vollständig isolierten Zero-Shot-Tests dar.
 
 Die einzelnen Änderungen der Aufgabenstellung wurden nicht separat getestet. Daher lässt sich nicht bestimmen, welchen Einfluss jede einzelne Änderung auf die Klassifikationsleistung hatte.
 
