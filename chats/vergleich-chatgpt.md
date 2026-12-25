@@ -355,9 +355,6 @@ Beide Modelle klassifizieren alle zehn gemeinsamen Testsätze korrekt. Auch durc
 Die Vergleichbarkeit der beiden Modelle ist aus mehreren Gründen eingeschränkt:
 
 - ChatGPT erhielt zehn Testsätze, während Mistral Small 4 in den deutschen Haupttests insgesamt 40 Testsätze erhielt.
-- Die Reihenfolge der Testsätze unterscheidet sich. Bei ChatGPT wurden die Sätze nach ihren IDs aufsteigend vorgelegt, bei Mistral Small 4 in gemischter Reihenfolge.
-- Die Formulierungen der Aufgabenstellungen sind weitgehend ähnlich, aber nicht vollständig identisch.
-- Die Tests wurden bei beiden Modellen jeweils innerhalb derselben Chat-Sitzung durchgeführt.
 - Die vorherigen Einzelversuche mit ChatGPT enthielten bereits zwei Sätze aus dem späteren Testdatensatz.
 - Die internen Systemanweisungen und Modelleinstellungen der beiden Plattformen sind nicht vollständig bekannt und können nicht gleichgesetzt werden.
 
