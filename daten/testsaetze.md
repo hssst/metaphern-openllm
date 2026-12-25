@@ -79,8 +79,6 @@ Die Sätze und erwarteten Zuordnungen blieben unverändert.
 
 Es handelt sich um eine kleine, gezielt zusammengestellte Auswahl und nicht um eine repräsentative Sammlung natürlicher Texte.
 
-Die erwarteten Zuordnungen wurden nicht unabhängig durch mehrere Personen überprüft. Bei geläufigen übertragenen Bedeutungen kann die Einordnung von der verwendeten Metapherndefinition abhängen.
-
 Untersucht wird jeweils ein angegebenes Wort in einem kurzen Satz. Längere Texte, mehrdeutige Kontexte und die selbstständige Suche nach Metaphern werden damit nicht abgedeckt.
 
 Die Ergebnisse gelten zunächst nur für diese Auswahl.
