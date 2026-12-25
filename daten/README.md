@@ -13,7 +13,7 @@ Die Sätze bilden 20 Paare, in denen dasselbe Wort jeweils in einem wörtlichen 
 
 ## Verwendung in den Tests
 
-Für die beiden deutschen Promptvarianten werden alle 40 Testsätze verwendet. Für die englischen Promptvarianten werden die ersten zehn Testsätze des Datensatzes ausgewählt.
+Für die beiden deutschen Promptvarianten werden alle 40 Testsätze verwendet. Für die englischen Promptvarianten werden zehn Testsätze des Datensatzes ausgewählt.
 
 Innerhalb der jeweiligen Untersuchung werden dieselben Testsätze in derselben Reihenfolge vorgelegt, um die Ergebnisse vergleichen zu können.
 
