@@ -152,23 +152,22 @@ Daher kann aus den Ergebnissen nicht abgeleitet werden, dass beide Modelle grund
 
 ## 7. Vergleich mit den anfänglichen Erwartungen
 
-Die in der Dokumentation zur [Prompt-Erprobung](../chats/prompt-erprobung.md) festgehaltenen Erwartungen werden mit den tatsächlichen Ergebnissen verglichen.
+Die vor den Haupttests formulierten Erwartungen werden im Folgenden mit den tatsächlichen Ergebnissen verglichen.
 
-| Erwartung | Beobachtetes Ergebnis | Bewertung |
+| Anfängliche Erwartung | Tatsächliches Ergebnis | Bewertung |
 | --- | --- | --- |
-| Mistral Small 4 ordnet einen großen Teil der Testsätze korrekt ein. | Beide deutschen Haupttests erreichen 97,5 %. | Bestätigt |
-| Metaphorische Wortverwendungen bereiten größere Schwierigkeiten als wörtliche. | Wörtliche Fälle: 100 %; metaphorische Fälle: 95 %. | Tendenziell bestätigt |
-| Ungewöhnliche oder poetische Metaphern könnten besonders schwierig sein. | Der einzige Fehler betrifft eine geläufige übertragene Wortverwendung. | Keine Bestätigung in dieser Untersuchung |
-| Gelöste Beispiele könnten die Klassifikationsleistung verbessern. | Beide Promptvarianten liefern identische Modellantworten. | Keine Verbesserung beobachtet |
+| Mistral Small 4 ordnet einen großen Teil der Testsätze korrekt ein. | Beide deutschen Haupttests erreichen eine Genauigkeit von 97,5 %. | Bestätigt |
+| Metaphorische Wortverwendungen bereiten größere Schwierigkeiten als wörtliche, insbesondere bei ungewöhnlichen oder poetischen Formulierungen. | Alle wörtlichen Verwendungen werden korrekt erkannt. Bei den metaphorischen Verwendungen werden 19 von 20 Fällen richtig eingeordnet. Der einzige Fehler betrifft eine geläufige Metapher. | Teilweise bestätigt |
+| Die beiden gelösten Beispiele könnten dem Modell bei der Einordnung helfen. | Beide Promptvarianten liefern identische Modellantworten und erreichen jeweils 97,5 %. | Keine Verbesserung beobachtet |
+| Die Sprache der Aufgabenanweisungen hat keinen wesentlichen Einfluss auf die Klassifikationsleistung. | Bei den gemeinsamen zehn Testsätzen erreichen sowohl die deutschen als auch die englischen Promptvarianten eine Genauigkeit von 100 %. | Für die untersuchte Stichprobe bestätigt |
 
-Die hohe Gesamtgenauigkeit entspricht der Erwartung einer guten Klassifikationsleistung.
+Die erwartete hohe Klassifikationsleistung wurde erreicht. Auch die Annahme, dass metaphorische Wortverwendungen schwieriger einzuordnen sind als wörtliche, wird durch die Ergebnisse tendenziell gestützt.
 
-Überraschend ist, dass der einzige Fehler nicht bei einer ungewöhnlichen oder poetischen Metapher auftritt, sondern bei der alltäglichen Formulierung „Verantwortung tragen“.
+Überraschend ist jedoch, dass der einzige Fehler nicht bei einer ungewöhnlichen oder poetischen Metapher auftritt, sondern bei der geläufigen Formulierung „Verantwortung tragen“.
 
-Auch die erwartete mögliche Verbesserung durch gelöste Beispiele lässt sich anhand der Ergebnisse nicht feststellen.
+Entgegen der Erwartung konnte durch die zusätzlichen Lösungsbeispiele keine Verbesserung festgestellt werden.
 
-Aufgrund der geringen Fehleranzahl lassen sich allerdings keine belastbaren Aussagen darüber treffen, welche Arten von Metaphern für das Modell grundsätzlich schwieriger zu erkennen sind.
-
+Die Erwartung hinsichtlich der Promptsprache wurde für die untersuchte Stichprobe bestätigt. Aufgrund der geringen Anzahl von zehn Testsätzen lässt sich daraus jedoch keine allgemeine Aussage über den Einfluss der Promptsprache ableiten.
 ## 8. Erkennbare Muster und Optimierungsmöglichkeiten
 
 ### Beobachtete Muster
