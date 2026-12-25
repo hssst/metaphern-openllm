@@ -156,7 +156,7 @@ Die vor den Haupttests formulierten Erwartungen werden im Folgenden mit den tats
 
 | Anfängliche Erwartung | Tatsächliches Ergebnis | Bewertung |
 | --- | --- | --- |
-| Mistral Small 4 ordnet einen großen Teil der Testsätze korrekt ein. | Beide deutschen Haupttests erreichen eine Genauigkeit von 97,5 %. | Bestätigt |
+| Mistral Small 4 (und ChatGPT) ordnen einen großen Teil der Testsätze korrekt ein. | Beide deutschen Haupttests erreichen eine Genauigkeit von 97,5 %. | Bestätigt |
 | Metaphorische Wortverwendungen bereiten größere Schwierigkeiten als wörtliche, insbesondere bei ungewöhnlichen oder poetischen Formulierungen. | Alle wörtlichen Verwendungen werden korrekt erkannt. Bei den metaphorischen Verwendungen werden 19 von 20 Fällen richtig eingeordnet. Der einzige Fehler betrifft eine geläufige Metapher. | Teilweise bestätigt |
 | Die beiden gelösten Beispiele könnten dem Modell bei der Einordnung helfen. | Beide Promptvarianten liefern identische Modellantworten und erreichen jeweils 97,5 %. | Keine Verbesserung beobachtet |
 | Die Sprache der Aufgabenanweisungen hat keinen wesentlichen Einfluss auf die Klassifikationsleistung. | Bei den gemeinsamen zehn Testsätzen erreichen sowohl die deutschen als auch die englischen Promptvarianten eine Genauigkeit von 100 %. | Für die untersuchte Stichprobe bestätigt |
