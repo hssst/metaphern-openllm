@@ -20,9 +20,6 @@ Das Skript führt diesen Vergleich für alle dokumentierten Haupttests durch und
 - Anzahl richtiger und falscher Antworten
 - Gesamtgenauigkeit
 - Genauigkeit bei wörtlichen und metaphorischen Wortverwendungen
-- Ergebnisse für die gemeinsamen zehn Testsätze
-
-Außerdem erstellt das Skript Tabellen im CSV-Format und Diagramme.
 
 ## Welche Dateien werden verwendet?
 
